@@ -87,10 +87,16 @@ class PhoneBook
                exit(1);
             std::cout << "Enter last name: " << std::endl;
             std::getline(std::cin, input[1]);
+            if (!input[1][0])
+               exit(1);
             std::cout << "Enter nickname: " << std::endl;
             std::getline(std::cin, input[2]);
+            if (!input[2][0])
+               exit(1);
             std::cout << "Enter phone number: " << std::endl;
             std::getline(std::cin, input[3]);
+            if (!input[3][0])
+               exit(1);
             std::cout << "Enter darkest secret: " << std::endl;
             std::getline(std::cin, input[4]);
             
@@ -111,7 +117,7 @@ class PhoneBook
         void SEARCH()
         {
             std::string input;
-            std::cin.ignore(); // Clear the newline left by std::cin >> in main
+            // std::cin.ignore();
             std::cout << "type the contact index"  << std::endl;
             std::getline(std::cin, input);
             if (input.empty() || input[1] || !s.isAllDigits(input))
@@ -121,6 +127,11 @@ class PhoneBook
             }
             int index = std::atoi(input.c_str());
             if (index > 8 || index < 1)
+            {
+                std::cout << "invalid index" << std::endl;
+                return ;
+            }
+            if (index > n)
             {
                 std::cout << "invalid index" << std::endl;
                 return ;
@@ -144,7 +155,8 @@ int main()
     while (1)
     {
         std::cout << "enter one of three commands: ADD, SEARCH OR EXIT" << std::endl;
-        std::cin >> input;
+        std::getline(std::cin, input);
+    
         if (input == "ADD")
             mypb.ADD();
         else if (input == "SEARCH")

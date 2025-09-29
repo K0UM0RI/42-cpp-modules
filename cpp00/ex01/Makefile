@@ -9,3 +9,5 @@ $(NAME): $(SRC)
 
 clean:
 	rm $(NAME)
+
+re: clean all
