@@ -6,6 +6,7 @@
 #include <cctype>
 #include <string>
 #include <cstdlib>
+
 typedef struct s_contact{
     std::string firstname;
     std::string lastname;

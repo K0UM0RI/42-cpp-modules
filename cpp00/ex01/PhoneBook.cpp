@@ -14,7 +14,7 @@ class StringStuff
     }
 
     int isAllDigits(const std::string& str)
-    { 
+    {
         for (size_t j = 0; j < str.length(); ++j)
         {
             if (!std::isdigit(str[j]))
@@ -83,6 +83,8 @@ class PhoneBook
             std::cin.ignore(); // Clear the newline left by std::cin >> in main
             std::cout << "Enter first name: " << std::endl;
             std::getline(std::cin, input[0]);
+            if (!input[0][0])
+               exit(1);
             std::cout << "Enter last name: " << std::endl;
             std::getline(std::cin, input[1]);
             std::cout << "Enter nickname: " << std::endl;
