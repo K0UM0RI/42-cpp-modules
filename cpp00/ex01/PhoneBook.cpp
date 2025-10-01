@@ -14,7 +14,7 @@ class StringStuff
     }
 
     int isAllDigits(const std::string& str)
-    {
+    { 
         for (size_t j = 0; j < str.length(); ++j)
         {
             if (!std::isdigit(str[j]))
@@ -76,32 +76,28 @@ class PhoneBook
             n = 0;
             resetinput();
         };
-        void ADD()
+        int ADD()
         {
             if (i == 8)
                 i = 0;
-            std::cin.ignore(); // Clear the newline left by std::cin >> in main
             std::cout << "Enter first name: " << std::endl;
-            std::getline(std::cin, input[0]);
-            if (!input[0][0])
-               exit(1);
+            if (!std::getline(std::cin, input[0]))
+                return 1;
             std::cout << "Enter last name: " << std::endl;
-            std::getline(std::cin, input[1]);
-            if (!input[1][0])
-               exit(1);
+            if (!std::getline(std::cin, input[1]))
+                return 1;
             std::cout << "Enter nickname: " << std::endl;
-            std::getline(std::cin, input[2]);
-            if (!input[2][0])
-               exit(1);
+            if (!std::getline(std::cin, input[2]))
+                return 1;
             std::cout << "Enter phone number: " << std::endl;
-            std::getline(std::cin, input[3]);
-            if (!input[3][0])
-               exit(1);
+            if (!std::getline(std::cin, input[3]))
+                return 1;
             std::cout << "Enter darkest secret: " << std::endl;
-            std::getline(std::cin, input[4]);
+            if (!std::getline(std::cin, input[4]))
+                return 1;
             
             if (Verifyinput())
-                return ;
+                return 0;
             
             contacts[i].firstname = input[0];
             contacts[i].lastname = input[1];
@@ -113,28 +109,24 @@ class PhoneBook
             i++;
             if (n != 8)
                 n++;
+            return (0);
         }
-        void SEARCH()
+        int SEARCH()
         {
             std::string input;
-            // std::cin.ignore();
             std::cout << "type the contact index"  << std::endl;
-            std::getline(std::cin, input);
+            if(!std::getline(std::cin, input))
+               return 1;
             if (input.empty() || input[1] || !s.isAllDigits(input))
             {
                 std::cout << "invalid index"  << std::endl;
-                return ;
+                return 0;
             }
             int index = std::atoi(input.c_str());
             if (index > 8 || index < 1)
             {
                 std::cout << "invalid index" << std::endl;
-                return ;
-            }
-            if (index > n)
-            {
-                std::cout << "invalid index" << std::endl;
-                return ;
+                return 0;
             }
             std::cout << s.formatFixedWidth(input, 10);
             std::cout << "|";
@@ -143,27 +135,29 @@ class PhoneBook
             std::cout << s.formatFixedWidth(contacts[index - 1].lastname, 10);
             std::cout << "|";
             std::cout << s.formatFixedWidth(contacts[index - 1].nickname, 10) << std::endl;
-            return;
+            return 0;
         }
 };
-
 int main()
 {
+    int i;
     PhoneBook mypb;
     std::cout << "Welcome to Phonebook" << std::endl;
     std::string input;
+    i = 0;
     while (1)
     {
         std::cout << "enter one of three commands: ADD, SEARCH OR EXIT" << std::endl;
-        std::getline(std::cin, input);
-    
+        if(!std::getline(std::cin, input)) return 1;
         if (input == "ADD")
-            mypb.ADD();
+            i = mypb.ADD();
         else if (input == "SEARCH")
-            mypb.SEARCH();
-        else if (input == "EXIT" || !input[0])
+            i = mypb.SEARCH();
+        else if (input == "EXIT")
             return (0);
         else
             std::cout << "Invalid Command" << std::endl;
+        if (i)
+            return 1;
     }
 }
