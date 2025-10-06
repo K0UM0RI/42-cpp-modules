@@ -8,6 +8,26 @@
 	int Account::_totalNbDeposits = 0;
 	int Account::_totalNbWithdrawals = 0;
 
+    Account::Account( int initial_deposit )
+    {
+        _displayTimestamp();
+        _accountIndex = _nbAccounts; 
+        std::cout << "index:" << _accountIndex << ";";
+        _nbAccounts++;
+        _amount = initial_deposit;
+        _totalAmount += _amount;
+        _nbDeposits = 0;
+	    _nbWithdrawals = 0;
+        std::cout << "amount:" << _amount << ";created";
+        std::cout << std::endl;
+    }
+	Account::~Account( void )
+    {
+        _displayTimestamp();
+        std::cout << "index:" << _accountIndex << ";";
+        std::cout << "amount:" << _amount << ";closed";
+        std::cout << std::endl;
+    }
 	void	Account::_displayTimestamp( void )
     {
         time_t stamp;
@@ -48,27 +68,6 @@
         std::cout << "total:" << getTotalAmount() << ";";
         std::cout << "deposits:" << getNbDeposits() << ";";
         std::cout << "withdrawals:" << getNbWithdrawals() << ";";
-        std::cout << std::endl;
-    }
-
-	Account::Account( int initial_deposit )
-    {
-        _displayTimestamp();
-        _accountIndex = _nbAccounts; 
-        std::cout << "index:" << _accountIndex << ";";
-        _nbAccounts++;
-        _amount = initial_deposit;
-        _totalAmount += _amount;
-        _nbDeposits = 0;
-	    _nbWithdrawals = 0;
-        std::cout << "amount:" << _amount << ";created";
-        std::cout << std::endl;
-    }
-	Account::~Account( void )
-    {
-        _displayTimestamp();
-        std::cout << "index:" << _accountIndex << ";";
-        std::cout << "amount:" << _amount << ";closed";
         std::cout << std::endl;
     }
 

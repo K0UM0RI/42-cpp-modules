@@ -13,6 +13,8 @@
         "cstdint": "cpp",
         "cstdio": "cpp",
         "cstdlib": "cpp",
+        "cstring": "cpp",
+        "ctime": "cpp",
         "cwchar": "cpp",
         "cwctype": "cpp",
         "deque": "cpp",
@@ -44,18 +46,6 @@
         "stdexcept": "cpp",
         "streambuf": "cpp",
         "typeinfo": "cpp",
-        "cstring": "cpp",
-        "charconv": "cpp",
-        "chrono": "cpp",
-        "ctime": "cpp",
-        "map": "cpp",
-        "ratio": "cpp",
-        "format": "cpp",
-        "iomanip": "cpp",
-        "span": "cpp",
-        "sstream": "cpp",
-        "text_encoding": "cpp",
-        "cinttypes": "cpp",
-        "variant": "cpp"
+        "fstream": "cpp"
     }
 }
