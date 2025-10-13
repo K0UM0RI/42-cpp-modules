@@ -40,10 +40,6 @@
         std::cout << output << " ";
     }
 
-	int				_accountIndex;
-	int				_amount;
-	int				_nbDeposits;
-	int				_nbWithdrawals;
 
 	int Account::getNbAccounts( void )
     {
@@ -67,7 +63,7 @@
         std::cout << "accounts:" << getNbAccounts() << ";";
         std::cout << "total:" << getTotalAmount() << ";";
         std::cout << "deposits:" << getNbDeposits() << ";";
-        std::cout << "withdrawals:" << getNbWithdrawals() << ";";
+        std::cout << "withdrawals:" << getNbWithdrawals();
         std::cout << std::endl;
     }
 
@@ -101,7 +97,7 @@
         std::cout << "amount:"<< _amount << ";";
         _totalAmount -= withdrawal;
         _nbWithdrawals++;
-        std::cout << "withdrawals:"<< _nbWithdrawals;
+        std::cout << "nb_withdrawals:"<< _nbWithdrawals;
         _totalNbWithdrawals++;
         std::cout << std::endl;
         return (0);
