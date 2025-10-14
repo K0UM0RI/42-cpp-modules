@@ -12,6 +12,8 @@ Point::Point(const Point &p){
     *this = p;
 }
 Point &Point::operator= (const Point &p){
+    if (this == &p)
+        return *this;
     x = p.x;
     y = p.y;
     return *this;

@@ -25,6 +25,8 @@ Fixed::Fixed(const Fixed &f){
 }
 
 Fixed &Fixed::operator= (const Fixed &f){
+    if (this == &f)
+        return *this;
     this->value = f.value;
     return *this;
 }
