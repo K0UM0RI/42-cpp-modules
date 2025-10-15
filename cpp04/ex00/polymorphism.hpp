@@ -7,37 +7,34 @@ class Animal{
     protected:
         std::string type;
     public:
+        Animal();
         Animal(const std::string &ttype);
         Animal(Animal &a);
         Animal &operator= (Animal &a);
-        ~Animal();
+        virtual ~Animal();
 
-        std::string getType();
-        void makeSound();
+        std::string getType() const;
+        virtual void makeSound() const;
 };
 
 class Dog: public Animal{
-    private:
-        std::string type;
     public:
         Dog();
         Dog(Dog &a);
         Dog &operator= (Dog &a);
         ~Dog();
     
-        void makeSound();
+        void makeSound() const;
 };
 
 class Cat: public Animal{
-    private:
-        std::string type;
     public:
         Cat();
         Cat(Cat &a);
         Cat &operator= (Cat &a);
         ~Cat();
 
-        void makeSound();
+        void makeSound() const;
 };
 
 #endif

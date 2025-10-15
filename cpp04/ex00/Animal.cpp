@@ -1,5 +1,10 @@
 #include "polymorphism.hpp"
 
+Animal::Animal()
+{
+
+}
+
 Animal::Animal(const std::string &ttype){
     type = ttype;
 }
@@ -14,9 +19,9 @@ Animal::~Animal(){
 
 }
 
-std::string Animal::getType(){
+std::string Animal::getType() const{
     return (type);
 }
-void Animal::makeSound(){
-    std::cout << type << std::endl;
+void Animal::makeSound()const{
+    std::cout << "Insert animal sound\n";
 }

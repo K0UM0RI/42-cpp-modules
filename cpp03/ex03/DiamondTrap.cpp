@@ -1,7 +1,10 @@
 #include "DiamondTrap.hpp"
 
+//vtable and vpointer
+
 DiamondTrap::DiamondTrap(const std::string &nname) : ClapTrap(nname + "_clap_name"), ScavTrap(nname), FragTrap(nname){ 
     name = nname;
+    std::cout << FragTrap::name << std::endl;
     std::cout << "DiamondTrap " << name << " constructed\n";
     HitPoints = FragTrap::HitPoints;
     EnergyPoints = ScavTrap::EnergyPoints; 
