@@ -1,13 +1,15 @@
-#include "polymorphism.hpp"
+#include "Cat.hpp"
 
 Cat::Cat() : Animal("Cat"){
 }
 
-Cat::Cat(Cat &a) : Animal(a.type){
+Cat::Cat(const Cat &a) : Animal(a.type){
 }
 
-Cat &Cat::operator= (Cat &a){
-    Animal::operator=(a);
+Cat &Cat::operator= (const Cat &a){
+    if (this != &a) {
+        Animal::operator=(a);
+    }
     return *this;
 
 }

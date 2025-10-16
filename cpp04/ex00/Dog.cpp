@@ -1,21 +1,23 @@
-#include "polymorphism.hpp"
+#include "Dog.hpp"
 
 Dog::Dog() : Animal("Dog"){
 }
 
-Dog::Dog(Dog &a) : Animal(a.type){
+Dog::Dog(const Dog &a) : Animal(a.type){
 }
 
-Dog &Dog::operator= (Dog &a){
-    Animal::operator=(a);
+Dog &Dog::operator= (const Dog &a){
+    if (this != &a) {
+        Animal::operator=(a);
+    }
     return *this;
 }
 Dog::~Dog()
 {
-    std::cout << "not Meoooow!!\n";
+    std::cout << "Woof... (dog destroyed)\n";
 }
 
 void Dog::makeSound() const
 {
-   std::cout << "bark?\n";
+   std::cout << "Bark\n";
 }
