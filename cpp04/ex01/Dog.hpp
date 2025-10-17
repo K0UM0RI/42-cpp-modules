@@ -6,7 +6,7 @@
 
 class Dog: public Animal{
     private:
-        Brain *Brain;
+        Brain *dogBrain;
     public:
         Dog();
         Dog(const Dog &a);

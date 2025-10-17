@@ -1,21 +1,25 @@
 #include "Dog.hpp"
 
 Dog::Dog() : Animal("Dog"){
-    Brain = new Brain();
+    dogBrain = new Brain();
 }
 
 Dog::Dog(const Dog &a) : Animal(a.type){
+    dogBrain = new Brain(*a.dogBrain);
 }
 
 Dog &Dog::operator= (const Dog &a){
     if (this != &a) {
         Animal::operator=(a);
+        delete dogBrain;
+        dogBrain = new Brain(*a.dogBrain);
     }
     return *this;
 }
 Dog::~Dog()
 {
-    std::cout << "Woof... (dog destroyed)\n";
+    std::cout << "Woooooof!!!\n";
+    delete dogBrain;
 }
 
 void Dog::makeSound() const
