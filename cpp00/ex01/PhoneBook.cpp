@@ -123,7 +123,7 @@ class PhoneBook
                 return 0;
             }
             int index = std::atoi(input.c_str());
-            if (index > 8 || index < 1)
+            if (index > 8 || index < 1 || index > n)
             {
                 std::cout << "invalid index" << std::endl;
                 return 0;
