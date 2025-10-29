@@ -1,13 +1,12 @@
 #include "Zombie.hpp"
 
-Zombie* zombieHorde( int N, std::string name )
-{
-    Zombie* Hombie = new Zombie[N];
+Zombie* zombieHorde(int N, std::string name){
+    Zombie *Zombies = new Zombie[N];
     int i = 0;
     while (i < N)
     {
-        Hombie[i].nameZombie(name);
+        Zombies[i].setName(name);
         i++;
     }
-    return (Hombie);
+    return Zombies;
 }

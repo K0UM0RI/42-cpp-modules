@@ -1,16 +1,15 @@
 #ifndef HUMANA_HPP
 #define HUMANA_HPP
 
-#include <iostream>
 #include "Weapon.hpp"
 
 class HumanA{
-    std::string name;
-    const std::string *WeaponA;
+    private:
+        std::string name;
+        Weapon &WeaponA;
     public:
-        HumanA(std::string sName, Weapon &weapon);
-        void setWeapon(class Weapon &Weapon);
+        HumanA(const std::string &name, Weapon &newWeapon);
         void attack();
 };
 
-#endif 
+#endif

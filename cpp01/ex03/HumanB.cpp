@@ -1,22 +1,13 @@
 #include "HumanB.hpp"
 
-HumanB::HumanB(std::string sName)
-{
-    WeaponB = NULL;
-    name = sName;
+HumanB::HumanB(const std::string &name){
+    this->WeaponB = NULL;
+    this->name = name;
+}
+void HumanB::attack(){
+    std::cout << name << " attacks with their " << WeaponB->getType() << "\n";
 }
 
-void HumanB::attack()
-{
-    std::cout << name << " attacks with their ";
-    if (WeaponB)
-        std::cout << *WeaponB;
-    else
-        std::cout << "fist";
-    std::cout << std::endl;
-}
-
-void HumanB::setWeapon(class Weapon &Weapon)
-{
-    WeaponB = &Weapon.getType();
+void HumanB::setWeapon(Weapon &Weapon){
+    this->WeaponB = &Weapon;
 }

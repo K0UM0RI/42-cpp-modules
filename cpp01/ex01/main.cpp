@@ -1,13 +1,16 @@
 #include "Zombie.hpp"
 
+Zombie* zombieHorde( int N, std::string name );
+
 int main()
 {
-    Zombie *hombie = zombieHorde(4, "DADA");
+    Zombie *lala = zombieHorde(3, "lala");
     int i = 0;
-    while (i < 4)
+
+    while (i < 3)
     {
-        hombie[i].announce();
+        lala[i].announce();
         i++;
     }
-    delete[] hombie;  // delete[] prevents segfaulting for destructors bcs it calls them properly 
+    delete[] lala;
 }

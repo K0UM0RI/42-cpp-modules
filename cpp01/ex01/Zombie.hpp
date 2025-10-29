@@ -7,11 +7,12 @@ class Zombie{
     private:
         std::string name;
     public:
-        void nameZombie(std::string nname);
         void announce( void );
+        void setName(const std::string name);
         ~Zombie();
 };
 
-Zombie* zombieHorde( int N, std::string name );
+Zombie* newZombie( std::string name );
+void randomChump( std::string name );
 
 #endif 

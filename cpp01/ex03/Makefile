@@ -1,13 +1,13 @@
 cpp = c++
 cppflags = -Wall -Wextra -Werror -std=c++98
-NAME = Violence
-SRC=main.cpp HumanA.cpp HumanB.cpp Weapon.cpp
+NAME = violence
+SRC = main.cpp Weapon.cpp HumanA.cpp HumanB.cpp
 all: $(NAME)
 
 $(NAME): $(SRC)
 	$(cpp) $(cppflags) $(SRC) -o $(NAME)
 
 clean:
-	rm $(NAME)
+	rm -rf $(NAME)
 
 re: clean all

@@ -8,6 +8,6 @@ $(NAME): $(SRC)
 	$(cpp) $(cppflags) $(SRC) -o $(NAME)
 
 clean:
-	rm $(NAME)
+	rm -rf $(NAME)
 
 re: clean all

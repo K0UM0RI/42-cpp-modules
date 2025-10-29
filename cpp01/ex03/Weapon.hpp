@@ -4,13 +4,12 @@
 #include <iostream>
 
 class Weapon{
-    std::string type;
-
+    private:
+        std::string type;
     public:
-        Weapon();
-        Weapon(std::string nType);
+        Weapon(const std::string &type);
         const std::string &getType();
-        void setType(std::string newType);
+        void setType(const std::string &type);
 };
 
-#endif 
+#endif
