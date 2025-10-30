@@ -1,7 +1,7 @@
 cpp = c++
 cppflags = -Wall -Wextra -Werror -std=c++98
 NAME = replace
-SRC= main.cpp
+SRC= main.cpp fReplaceIn.cpp
 all: $(NAME)
 
 $(NAME): $(SRC)

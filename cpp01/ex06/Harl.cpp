@@ -24,7 +24,7 @@ void Harl::complain(std::string level) {
     std::string levels[4] = {"DEBUG", "INFO", "WARNING", "ERROR"};
     int i = -1;
     int d = 0;
-    // Find the level index
+
     while (d < 4)
     {
         if (levels[d] == level)
@@ -37,10 +37,8 @@ void Harl::complain(std::string level) {
             // fall through
         case 1:
             info();
-            // fall through
         case 2:
             warning();
-            // fall through
         case 3:
             error();
             break;
@@ -50,20 +48,3 @@ void Harl::complain(std::string level) {
     }
 }
 
-// void Harl::complain(std::string level)
-// {
-//     std::string levels[4] = {"DEBUG", "INFO", "WARNING", "ERROR"};
-//     void (Harl::*function[4])(void) = {&Harl::debug, &Harl::info, &Harl::warning, &Harl::error};
-//     int i = 0;
-//     int d = 0;
-//     while (i < 4)
-//     {
-//         if (!d && levels[i] == level)
-//             d = 1;
-//         if (d)
-//             (this->*function[i])();
-//         i++;
-//     }
-//     if (!d)
-//         std::cout << RAN << std::endl;
-// }

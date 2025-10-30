@@ -2,22 +2,22 @@
 
 void Harl::debug()
 {
-    std::cout << DEBUG << std::endl;
+    std::cout << DEBUG << "\n";
 }
 
 void Harl::info()
 {
-    std::cout << INFO << std::endl;
+    std::cout << INFO << "\n";
 }
 
 void Harl::warning()
 {
-    std::cout << WARNING << std::endl;
+    std::cout << WARNING << "\n";
 }
 
 void  Harl::error()
 {
-    std::cout << ERROR << std::endl;
+    std::cout << ERROR << "\n";
 }
 
 
@@ -31,9 +31,9 @@ void Harl::complain(std::string level)
         if (levels[i] == level)
         {
             (this->*function[i])();
-            break;
+            return ;
         }
         i++;
     }
-
+    std::cout << "[ Probably complaining about insignificant problems ]\n";
 }
