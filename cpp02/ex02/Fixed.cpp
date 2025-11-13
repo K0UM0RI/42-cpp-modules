@@ -9,11 +9,11 @@ Fixed::Fixed(const int v){
 }
 
 Fixed::Fixed(const float v){
-    value = roundf(v * pow(2, fBits));
+    value = roundf(v * (1 << fBits));
 }
 
 float Fixed::toFloat() const{
-    return ((float)value / (float)pow(2, fBits));
+    return ((float)value / (1 << fBits));
 }
 
 int Fixed::toInt( void ) const{
@@ -25,9 +25,9 @@ Fixed::Fixed(const Fixed &f){
 }
 
 Fixed &Fixed::operator= (const Fixed &f){
-    if (this == &f)
-        return *this;
-    this->value = f.value;
+    std::cout << "Copy assignment operator called\n";
+    if (this != &f)
+        this->value = f.getRawBits();
     return *this;
 }
 Fixed::~Fixed(){
