@@ -2,8 +2,8 @@
 
 int main()
 {
-    Zombie *dada = newZombie("dada");
+    Zombie *dada = newZombie("hombie");
     dada->announce();
-    randomChump("lala");
+    randomChump("stombie");
     delete dada;
 }

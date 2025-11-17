@@ -1,6 +1,6 @@
 #include "fReplaceIn.hpp"
 
-std::string fReplaceIn::readWholeFile(std::ifstream &in)
+std::string readWholeFile(std::ifstream &in)
 {
     std::string line;
     std::string content;
@@ -10,7 +10,7 @@ std::string fReplaceIn::readWholeFile(std::ifstream &in)
     return content;
 }
 
-std::string fReplaceIn::replaceIn(std::string content, std::string replace, std::string with)
+std::string replaceIn(std::string content, std::string replace, std::string with)
 {
     if (replace.empty() || with.empty())
         return (content);
@@ -26,7 +26,7 @@ std::string fReplaceIn::replaceIn(std::string content, std::string replace, std:
     return ret;
 }
 
-int fReplaceIn::replaceInFile(const std::string &infile, std::string replace, std::string with)
+int replaceInFile(const std::string &infile, std::string replace, std::string with)
 {
     std::string outfile = infile + ".replace";
     std::ifstream in(infile.c_str());

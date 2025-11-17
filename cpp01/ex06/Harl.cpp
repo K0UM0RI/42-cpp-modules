@@ -34,7 +34,6 @@ void Harl::complain(std::string level) {
     switch (i) {
         case 0:
             debug();
-            // fall through
         case 1:
             info();
         case 2:

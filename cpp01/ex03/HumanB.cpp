@@ -5,7 +5,12 @@ HumanB::HumanB(const std::string &name){
     this->name = name;
 }
 void HumanB::attack(){
-    std::cout << name << " attacks with their " << WeaponB->getType() << "\n";
+    std::string Weapon;
+    if (WeaponB)
+        Weapon = WeaponB->getType();
+    else
+        Weapon = "fist";
+    std::cout << name << " attacks with their " << Weapon << "\n";
 }
 
 void HumanB::setWeapon(Weapon &Weapon){

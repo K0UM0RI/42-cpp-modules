@@ -5,12 +5,8 @@
 #include <fstream>
 #include <string>
 
-class fReplaceIn{
-
-    static std::string readWholeFile(std::ifstream &in);
-    public:
-        static std::string replaceIn(std::string content, std::string replace, std::string with);
-        static int replaceInFile(const std::string &infile, std::string replace, std::string with);
-};
+std::string readWholeFile(std::ifstream &in);
+std::string replaceIn(std::string content, std::string replace, std::string with);
+int replaceInFile(const std::string &infile, std::string replace, std::string with);
 
 #endif

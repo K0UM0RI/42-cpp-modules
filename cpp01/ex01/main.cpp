@@ -1,16 +1,14 @@
 #include "Zombie.hpp"
 
-Zombie* zombieHorde( int N, std::string name );
-
 int main()
 {
-    Zombie *lala = zombieHorde(3, "lala");
+    Zombie *horde = zombieHorde(3, "dombie");
     int i = 0;
 
     while (i < 3)
     {
-        lala[i].announce();
+        horde[i].announce();
         i++;
     }
-    delete[] lala;
+    delete[] horde;
 }
