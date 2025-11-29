@@ -25,7 +25,6 @@ Fixed::Fixed(const Fixed &f){
 }
 
 Fixed &Fixed::operator= (const Fixed &f){
-    std::cout << "Copy assignment operator called\n";
     if (this != &f)
         this->value = f.getRawBits();
     return *this;
@@ -33,7 +32,7 @@ Fixed &Fixed::operator= (const Fixed &f){
 Fixed::~Fixed(){
 }
 
-int Fixed::getRawBits() const{ //const here hints at the role of the method
+int Fixed::getRawBits() const{
     return value;
 }
 void Fixed::setRawBits(int const raw){

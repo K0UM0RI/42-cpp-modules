@@ -9,7 +9,7 @@ class Fixed{
         static const int fBits = 8;
     public:
     Fixed();
-    Fixed(Fixed &f);
+    Fixed(const Fixed &f);
     Fixed &operator= (const Fixed &f);
     ~Fixed();
     int getRawBits() const;

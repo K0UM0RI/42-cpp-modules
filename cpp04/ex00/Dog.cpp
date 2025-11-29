@@ -1,9 +1,11 @@
 #include "Dog.hpp"
 
 Dog::Dog() : Animal("Dog"){
+    std::cout << "Dog constructed!\n";
 }
 
 Dog::Dog(const Dog &a) : Animal(a.type){
+    std::cout << "Dog constructed!\n";
 }
 
 Dog &Dog::operator= (const Dog &a){
@@ -14,7 +16,7 @@ Dog &Dog::operator= (const Dog &a){
 }
 Dog::~Dog()
 {
-    std::cout << "Woof... (dog destroyed)\n";
+    std::cout << "Dog destructed!\n";
 }
 
 void Dog::makeSound() const

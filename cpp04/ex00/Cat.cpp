@@ -1,9 +1,11 @@
 #include "Cat.hpp"
 
 Cat::Cat() : Animal("Cat"){
+    std::cout << "Cat constructed!\n";
 }
 
 Cat::Cat(const Cat &a) : Animal(a.type){
+    std::cout << "Cat constructed!\n";
 }
 
 Cat &Cat::operator= (const Cat &a){
@@ -15,7 +17,7 @@ Cat &Cat::operator= (const Cat &a){
 }
 Cat::~Cat()
 {
-    std::cout << "Meooooow!!\n";
+    std::cout << "Cat destructed!\n";
 }
 
 void Cat::makeSound() const

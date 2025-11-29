@@ -5,7 +5,7 @@ Fixed::Fixed(){
     value = 0;
 }
 
-Fixed::Fixed(Fixed &f){
+Fixed::Fixed(const Fixed &f){
     std::cout << "Copy constructor called\n";
     *this = f;
 }
@@ -21,7 +21,7 @@ Fixed::~Fixed(){
     std::cout << "Destructor called\n";
 }
 
-int Fixed::getRawBits() const{ //const here hints at the role of the method
+int Fixed::getRawBits() const{
     std::cout << "getRawBits member function called\n";
     return value;
 }

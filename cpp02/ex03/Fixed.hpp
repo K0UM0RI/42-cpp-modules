@@ -15,9 +15,7 @@ class Fixed{
         Fixed(const Fixed &f);
 
         Fixed &operator= (const Fixed &f);
-        Fixed &operator= (const float f);
-        Fixed &operator= (const int f);
-
+    
         bool operator> (const Fixed &f) const;
         bool operator< (const Fixed &f) const;
         bool operator>= (const Fixed &f) const;
@@ -49,5 +47,4 @@ class Fixed{
 };
 
 std::ostream &operator<< (std::ostream &os, const Fixed &f);
-
 #endif

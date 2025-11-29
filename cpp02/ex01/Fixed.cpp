@@ -39,8 +39,7 @@ Fixed::~Fixed(){
     std::cout << "Destructor called\n";
 }
 
-int Fixed::getRawBits() const{ //const here hints at the role of the method
-    std::cout << "getRawBits member function called\n";
+int Fixed::getRawBits() const{
     return value;
 }
 void Fixed::setRawBits(int const raw){
