@@ -1,16 +1,27 @@
+#include "AMateria.hpp"
 
-#include "Amateria.hpp"
+AMateria::AMateria(){
+    type = "neutral";
+}
 
-Amateria::AMateria(std::string const & type){
+AMateria::AMateria(AMateria const &copied){
+    this->type = copied.getType();
+}
+
+AMateria::AMateria(std::string const & type){
     this->type = type;
 }
-// [...]
-std::string const &Amateria::getType(){
-    return (type);
+AMateria &AMateria::operator=(AMateria const &right){
+    (void)right;
+    return (*this);
 }
-virtual AMateria* clone(){
-    return (new Amateria(type));
+
+AMateria::~AMateria(){}
+
+void AMateria::use(ICharacter& target){
+    (void)target;
 }
-virtual void use(ICharacter& target){
-    
+
+std::string const &AMateria::getType() const{
+    return type;
 }
