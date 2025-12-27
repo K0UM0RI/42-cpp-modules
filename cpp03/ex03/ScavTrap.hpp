@@ -4,8 +4,12 @@
 #include "ClapTrap.hpp"
 
 class ScavTrap : virtual public ClapTrap{
-
+    protected:
+        static unsigned int getInitialHP();
+        static unsigned int getInitialEP();
+        static unsigned int getInitialAttackDMG();
     public:
+        ScavTrap();
         ScavTrap(const std::string &nname);
         ScavTrap(const ScavTrap &c);
         ScavTrap &operator= (const ScavTrap &p);

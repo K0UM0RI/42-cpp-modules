@@ -1,11 +1,18 @@
 #include "FragTrap.hpp"
 
+FragTrap::FragTrap() : ClapTrap(){
+    std::cout << "FragTrap default constructed\n";
+    HitPoints = getInitialHP();
+    EnergyPoints = getInitialEP();
+    AttackDmg = getInitialAttackDMG();
+}
+
 FragTrap::FragTrap(const std::string &nname) : ClapTrap(nname)
 {
     std::cout << "FragTrap " << nname << " constructed\n";
-    HitPoints = 100;
-    EnergyPoints = 100;
-    AttackDmg = 30;
+    HitPoints = getInitialHP();
+    EnergyPoints = getInitialEP();
+    AttackDmg = getInitialAttackDMG();
 }
 
 FragTrap::~FragTrap(){
@@ -13,8 +20,9 @@ FragTrap::~FragTrap(){
 }
 
 FragTrap::FragTrap (const FragTrap &c) : ClapTrap(c){
-    std::cout << "FragTrap " << this->name << " copy constructed\n";
+    std::cout << "FragTrap " << this->name << " constructed\n";
 }
+
 FragTrap &FragTrap::operator= (const FragTrap &c){
     if (this == &c)
         return *this;
@@ -27,8 +35,20 @@ void FragTrap::highFivesGuys(){
 }
 
 void FragTrap::attack(const std::string& target){
-    if (checkHP() || checkEP())
+    if (!HitPoints || !EnergyPoints){
+        std::cout << "FragTrap " << name << " was too weak to attack\n";
         return ;
+    }
     this->EnergyPoints--;
-    std::cout << "FragTrap " << this->name << " attacked " << target << std::endl;
+    std::cout << "FragTrap " << name << " attacks " << target << " causing " << AttackDmg << " points of damage\n";
+}
+
+unsigned int FragTrap::getInitialHP(){
+    return 100;
+}
+unsigned int FragTrap::getInitialEP(){
+    return 100;
+}
+unsigned int FragTrap::getInitialAttackDMG(){
+    return 30;
 }

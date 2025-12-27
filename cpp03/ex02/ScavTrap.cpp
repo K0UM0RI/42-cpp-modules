@@ -1,5 +1,12 @@
 #include "ScavTrap.hpp"
 
+ScavTrap::ScavTrap() : ClapTrap(){
+    std::cout << "ScavTrap default constructed\n";
+    HitPoints = 100;
+    EnergyPoints = 50;
+    AttackDmg = 20;
+}
+
 ScavTrap::ScavTrap(const std::string &nname) : ClapTrap(nname)
 {
     std::cout << "ScavTrap " << nname << " constructed\n";
@@ -9,12 +16,13 @@ ScavTrap::ScavTrap(const std::string &nname) : ClapTrap(nname)
 }
 
 ScavTrap::~ScavTrap(){
-    std::cout << "ScavTrap " << this->name << " destructed\n";
+    std::cout << "ScavTrap " << name << " destructed\n";
 }
 
 ScavTrap::ScavTrap (const ScavTrap &c) : ClapTrap(c){
-    std::cout << "ScavTrap " << this->name << " constructed\n";
+    std::cout << "ScavTrap " << name << " constructed\n";
 }
+
 ScavTrap &ScavTrap::operator= (const ScavTrap &c){
     if (this == &c)
         return *this;
@@ -23,12 +31,15 @@ ScavTrap &ScavTrap::operator= (const ScavTrap &c){
 }
 
 void ScavTrap::guardGate(){
-    std::cout << "ScavTrap " << this->name << " is in GateKeeper mode\n";
+    std::cout << "ScavTrap " << name << " is in GateKeeper mode\n";
 }
 
 void ScavTrap::attack(const std::string& target){
-    if (checkHP() || checkEP())
+    if (!HitPoints || !EnergyPoints){
+        std::cout << "ScavTrap " << name << " was too weak to attack\n";
         return ;
-    this->EnergyPoints--;
-    std::cout << "ScavTrap " << this->name << " attacked " << target << std::endl;
+    }
+    
+    EnergyPoints--;
+    std::cout << "ScavTrap " << name << " attacks " << target << " causing " << AttackDmg << " points of damage\n";
 }

@@ -13,6 +13,5 @@ int main()
     A_Animal *a = new Dog();
     Dog b = Dog();
     Dog c = Dog();
-
     delete a;
 }

@@ -9,9 +9,8 @@ class ClapTrap{
         unsigned int HitPoints;
         unsigned int EnergyPoints;
         unsigned int AttackDmg;
-        bool checkHP();
-        bool checkEP();
     public:
+        ClapTrap();
         ClapTrap(const std::string &nname);
         ClapTrap(const ClapTrap &c);
         ClapTrap &operator= (const ClapTrap &p);
@@ -22,4 +21,4 @@ class ClapTrap{
         void beRepaired(unsigned int amount);
 };
 
-#endif 
+#endif

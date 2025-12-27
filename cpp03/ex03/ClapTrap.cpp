@@ -1,36 +1,19 @@
 #include "ClapTrap.hpp"
 
-bool ClapTrap::checkHP()
-{
-    if (this->HitPoints == 0)
-    {
-        std::cout << "ClapTrap " << this->name << " died\n";
-        return 1;
-    }
-    return 0;
+ClapTrap::ClapTrap(){
+    std::cout << "ClapTrap default constructed\n";
+    name = "Unnamed";
+    HitPoints = getInitialHP();
+    EnergyPoints = getInitialEP();
+    AttackDmg = getInitialAttackDMG();
 }
 
-bool ClapTrap::checkEP()
-{
-    if (this->EnergyPoints == 0)
-    {
-        std::cout << "ClapTrap " << this->name << " is out of energy\n";
-        return 1;
-    }
-    return (0);
-}
-
-ClapTrap::ClapTrap(const std::string &nname)
-{
+ClapTrap::ClapTrap(const std::string &nname){
     std::cout << "ClapTrap " << nname << " constructed\n";
     name = nname;
-    HitPoints = 10;
-    EnergyPoints = 10;
-    AttackDmg = 0;
-}
-
-ClapTrap::~ClapTrap(){
-    std::cout << "ClapTrap " << this->name << " destructed\n";
+    HitPoints = getInitialHP();
+    EnergyPoints = getInitialEP();
+    AttackDmg = getInitialAttackDMG();
 }
 
 ClapTrap::ClapTrap (const ClapTrap &c){
@@ -38,7 +21,9 @@ ClapTrap::ClapTrap (const ClapTrap &c){
     this->HitPoints = c.HitPoints;
     this->EnergyPoints = c.EnergyPoints;
     AttackDmg = c.AttackDmg;
+    std::cout << "ClapTrap copy of " << c.name << " constructed\n";
 }
+
 ClapTrap &ClapTrap::operator= (const ClapTrap &c){
     if (this == &c)
         return *this;
@@ -49,23 +34,49 @@ ClapTrap &ClapTrap::operator= (const ClapTrap &c){
     return (*this);
 }
 
-void ClapTrap::attack(const std::string& target){
-    if (checkHP() || checkEP())
-        return ;
-    this->EnergyPoints--;
-    std::cout << "ClapTrap " << this->name << " attacked " << target << std::endl;
+
+
+ClapTrap::~ClapTrap(){
+    std::cout << "ClapTrap " << this->name << " destructed\n";
 }
+
 void ClapTrap::takeDamage(unsigned int amount){
+    if (!HitPoints){
+        std::cout << "ClapTrap " << this->name << " can't take more damage\n";
+        return ;
+    }
     std::cout << "ClapTrap " << this->name << " took " << amount << " damage\n";
      if (this->HitPoints > amount)
         HitPoints -= amount;
     else
         this->HitPoints = 0;
 }
-void ClapTrap::beRepaired(unsigned int amount){
-    if (checkHP() || checkEP())
+
+void ClapTrap::attack(const std::string& target){
+    if (!HitPoints || !EnergyPoints){
+        std::cout << "ClapTrap " << this->name << " was too weak to attack\n";
         return ;
+    }
+    this->EnergyPoints--;
+    std::cout << "ClapTrap " << this->name << " attacks " << target << " causing " << this->AttackDmg << " points of damage\n";
+}
+
+void ClapTrap::beRepaired(unsigned int amount){
+    if (!HitPoints || !EnergyPoints){
+        std::cout << "ClapTrap " << this->name << " was too weak to heal\n";
+        return ;
+    }
     this->EnergyPoints--;
     std::cout << "ClapTrap " << this->name << " repaired " << amount << " hitpoints\n";
     HitPoints += amount;
+}
+
+unsigned int ClapTrap::getInitialHP(){
+    return 10;
+}
+unsigned int ClapTrap::getInitialEP(){
+    return 10;
+}
+unsigned int ClapTrap::getInitialAttackDMG(){
+    return 0;
 }

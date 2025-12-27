@@ -1,13 +1,19 @@
 cpp = c++
 cppflags = -Wall -Wextra -Werror -std=c++98
-NAME = polymorphism
-SRC= main.cpp Animal.cpp Dog.cpp Cat.cpp Brain.cpp
+NAME = Polymorphism
+SRC = main.cpp A_Animal.cpp Cat.cpp Dog.cpp Brain.cpp
+OBJ = $(SRC:.cpp=.o)
 all: $(NAME)
 
-$(NAME): $(SRC)
-	$(cpp) $(cppflags) $(SRC) -o $(NAME)
+$(NAME): $(OBJ)
+	$(cpp) $(cppflags) $(OBJ) -o $@
 
+%.o: %.cpp
+	$(cpp) $(cppflags) -c $< -o $@ 
 clean:
-	rm $(NAME)
+	rm -f $(OBJ)
 
-re: clean all
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all

@@ -68,25 +68,25 @@ bool Fixed::operator!= (const Fixed &f)const{
     return (this->value != f.value);
 }
 
-Fixed Fixed::operator+ (const Fixed &f){
+Fixed Fixed::operator+ (const Fixed &f) const{
     Fixed ret;
     ret.value = this->value + f.value;
     return (ret);
 }
 
-Fixed Fixed::operator- (const Fixed &f){
+Fixed Fixed::operator- (const Fixed &f) const{
     Fixed ret;
-    ret= this->value - f.value;
+    ret.value = this->value - f.value;
     return (ret);
 }
 
-Fixed Fixed::operator* (const Fixed &f){
+Fixed Fixed::operator* (const Fixed &f) const{
     Fixed ret;
     ret.value = (this->value * f.value) >> fBits;
     return (ret);
 }
 
-Fixed Fixed::operator/ (const Fixed &f){
+Fixed Fixed::operator/ (const Fixed &f) const{
     Fixed ret;
     ret.value = (this->value << fBits) / f.value;
     return (ret);

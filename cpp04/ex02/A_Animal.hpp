@@ -1,5 +1,5 @@
-#ifndef ANIMAL_HPP
-#define ANIMAL_HPP
+#ifndef A_ANIMAL_HPP
+#define A_ANIMAL_HPP
 
 #include <iostream>
 #include <string>

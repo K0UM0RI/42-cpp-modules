@@ -1,7 +1,7 @@
 cpp = c++
 cppflags = -Wall -Wextra -Werror -std=c++98
-NAME = polymorphism
-SRC = main.cpp Animal.cpp Dog.cpp Cat.cpp
+NAME = Polymorphism
+SRC = main.cpp Animal.cpp Cat.cpp Dog.cpp WrongAnimal.cpp WrongCat.cpp
 OBJ = $(SRC:.cpp=.o)
 all: $(NAME)
 

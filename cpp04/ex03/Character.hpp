@@ -2,7 +2,14 @@
 #define CHARACTER_HPP
 
 #include "ICharacter.hpp"
-#include "cure.hpp"
+#include "Cure.hpp"
+
+struct Node {
+    AMateria* address;
+    Node* next;
+};
+
+
 
 class Character: public ICharacter{
     private:
@@ -10,6 +17,9 @@ class Character: public ICharacter{
         std::string name;
         int invPer;
         void cleanInventory();
+        Node* floor;
+        void saveUnquipped(AMateria* m);
+        void cleanFloor();
     public:
         Character();
         Character(Character const & other);

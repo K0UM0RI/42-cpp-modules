@@ -8,26 +8,20 @@
 #include <cstdlib>
 #include <sstream>
 #include "StringStuff.hpp"
+#include "Contact.hpp"
 
-typedef struct s_contact{
-    std::string firstname;
-    std::string lastname;
-    std::string nickname;
-    std::string phonenumber;
-    std::string darkestsecret;
-} t_contact;
-
-class PhoneBook
-{
+class PhoneBook{
     private:
-        t_contact contacts[8];
+        Contact contacts[8];
         int i;
         int n;
         std::string input[5];
+        std::string prompts[5];
 
         void resetinput();
-        int Verifyinput();
-        void printContact(int index);
+        int Verifyinput(int s);
+        void PrintContact(Contact Contacts);
+        void PrintContact();
 
     public:
         PhoneBook();

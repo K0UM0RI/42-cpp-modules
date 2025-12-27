@@ -6,6 +6,7 @@
 class FragTrap : public ClapTrap{
 
     public:
+        FragTrap();
         FragTrap(const std::string &nname);
         FragTrap(const FragTrap &c);
         FragTrap &operator= (const FragTrap &p);

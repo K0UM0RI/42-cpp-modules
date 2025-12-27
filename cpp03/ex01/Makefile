@@ -1,13 +1,19 @@
 cpp = c++
 cppflags = -Wall -Wextra -Werror -std=c++98
 NAME = ScavTrap
-SRC= main.cpp ClapTrap.cpp ScavTrap.cpp
+SRC = main.cpp ClapTrap.cpp ScavTrap.cpp
+OBJ = $(SRC:.cpp=.o)
 all: $(NAME)
 
-$(NAME): $(SRC)
-	$(cpp) $(cppflags) $(SRC) -o $(NAME)
+$(NAME): $(OBJ)
+	$(cpp) $(cppflags) $(OBJ) -o $@
 
+%.o: %.cpp
+	$(cpp) $(cppflags) -c $< -o $@ 
 clean:
-	rm $(NAME)
+	rm -f $(OBJ)
 
-re: clean all
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all

@@ -1,6 +1,6 @@
 #include "Character.hpp"
-#include "cure.hpp"
-#include "ice.hpp"
+#include "Cure.hpp"
+#include "Ice.hpp"
 #include "MateriaSource.hpp"
 
 int main()

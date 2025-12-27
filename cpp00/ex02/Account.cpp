@@ -21,6 +21,7 @@
         std::cout << "amount:" << _amount << ";created";
         std::cout << std::endl;
     }
+    
 	Account::~Account( void )
     {
         _displayTimestamp();
@@ -28,6 +29,7 @@
         std::cout << "amount:" << _amount << ";closed";
         std::cout << std::endl;
     }
+
 	void	Account::_displayTimestamp( void )
     {
         time_t stamp;
@@ -40,23 +42,26 @@
         std::cout << output << " ";
     }
 
-
 	int Account::getNbAccounts( void )
     {
         return (_nbAccounts);
     }
+
 	int Account::getTotalAmount( void )
     {
         return (_totalAmount);
     }
+
 	int Account::getNbDeposits( void )
     {
         return(_totalNbDeposits);
     }
+
 	int Account::getNbWithdrawals( void )
     {
         return (_totalNbWithdrawals);
     }
+
 	void	Account::displayAccountsInfos( void )
     {
         _displayTimestamp();
@@ -81,6 +86,7 @@
         _totalNbDeposits++;
         std::cout << std::endl;
     }
+
 	bool	Account::makeWithdrawal( int withdrawal )
     {
         _displayTimestamp();
@@ -102,10 +108,12 @@
         std::cout << std::endl;
         return (0);
     }
+
 	int		Account::checkAmount( void ) const
     {
         return(_amount);
     }
+
 	void	Account::displayStatus( void ) const
     {
         _displayTimestamp();

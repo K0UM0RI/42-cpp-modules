@@ -9,7 +9,7 @@ class Point{
         Fixed const y;
     public:
         Point();
-        Point(const float y, const float x);
+        Point(const float x, const float y);
         Point (const Point &p);
         Point &operator=(const Point &p);
 

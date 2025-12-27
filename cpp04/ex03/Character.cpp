@@ -5,6 +5,7 @@ Character::Character(){
     for(int i = 0; i < 4; i++)
         Inventory[i] = NULL;
     invPer = 0;
+    floor = NULL;
 }
 
 Character::Character(std::string const nname){
@@ -12,6 +13,7 @@ Character::Character(std::string const nname){
     for(int i = 0; i < 4; i++)
         Inventory[i] = NULL;
     invPer = 0;
+    floor = NULL;
 }
 
 int Character::getinvPer() const{
@@ -41,10 +43,12 @@ Character::Character(Character const & other){
         Inventory[i] = NULL;
         i++;
     }
+    floor = NULL;
 }
 Character & Character::operator=(Character const & rhs){
     if (this == &rhs)
         return *this;
+    cleanFloor();
     cleanInventory();
     name = rhs.getName();
     invPer = rhs.getinvPer();
@@ -54,6 +58,7 @@ Character & Character::operator=(Character const & rhs){
 
 }
 Character::~Character(){
+    cleanFloor();
     cleanInventory();
 }
 
@@ -62,14 +67,23 @@ std::string const & Character::getName() const{
 }
 
 void Character::equip(AMateria* m){
+    if (!m)
+        return;
     if (invPer == 4)
     {
         std::cout << "Inventory full!\n";
+        delete m;
         return ;
     }
-    if (!m)
-        return;
-    Inventory[invPer] = m->clone();
+    for (int i = 0; i < invPer; i++)
+    {
+        if (Inventory[i] == m)
+        {
+            std::cout << "Already has this one!\n";
+            return ;
+        }
+    }
+    Inventory[invPer] = m;
     invPer++;
 }
 void Character::unequip(int idx){
@@ -78,6 +92,7 @@ void Character::unequip(int idx){
         std::cout << "Invalid slot index\n";
         return;
     }
+    saveUnquipped(Inventory[idx]);
     Inventory[idx] = NULL;
     if (idx != invPer - 1)
     {
@@ -88,5 +103,45 @@ void Character::unequip(int idx){
 }
 
 void Character::use(int idx, ICharacter& target){
+    if (idx < 0 || idx >= invPer)
+    {
+        std::cout << "Invalid slot index\n";
+        return;
+    }
     Inventory[idx]->use(target);
+}
+
+void Character::saveUnquipped(AMateria* m){
+    if (!m)
+        return;
+    Node* current = floor;
+    while (current)
+    {
+        if (current->address == m)
+            return;
+        current = current->next;
+    }
+    Node* new_node = new Node;
+    new_node->address = m;
+    new_node->next = floor;
+    floor = new_node;
+}
+
+void Character::cleanFloor(){
+    Node* current = floor;
+    int d;
+    while (current) {
+        Node* next = current->next;
+        d = 1;
+        for (int i = 0; i < invPer; i++)
+        {
+            if (Inventory[i] == current->address)
+                d = 0;
+        }
+        if (d)
+            delete current->address;
+        delete current; 
+        current = next;
+    }
+    floor = NULL;
 }

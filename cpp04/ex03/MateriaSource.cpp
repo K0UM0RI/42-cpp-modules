@@ -16,15 +16,19 @@ MateriaSource::MateriaSource(MateriaSource const & other){
     }
 }
 
-MateriaSource & MateriaSource::operator=(MateriaSource const & rhs){
-    if(this == &rhs)
-        return *this;
-    
-    for(int i = 0; i < invPer; i++){
+void MateriaSource::cleanInventory(){
+    for (int i = 0; i < invPer; i++)
+    {
         delete Inventory[i];
         Inventory[i] = NULL;
     }
-    
+    invPer = 0;
+}
+
+MateriaSource & MateriaSource::operator=(MateriaSource const & rhs){
+    if(this == &rhs)
+        return *this;
+    cleanInventory();
     invPer = rhs.invPer;
     for(int i = 0; i < 4; i++){
         if(i < invPer)
@@ -43,9 +47,23 @@ MateriaSource::~MateriaSource(){
 }
 
 void MateriaSource::learnMateria(AMateria* m){
-    if (invPer >= 4 || m == NULL)
+    if (!m)
+        return ;
+    if (invPer >= 4)
+    {
+        std::cout << "Source Full\n";
+        delete m;
         return;
-    Inventory[invPer] = m->clone();
+    }
+    for (int i = 0; i < invPer; i++)
+    {
+        if (Inventory[i] == m)
+        {
+            std::cout << "Already has this one!\n";
+            return ;
+        }
+    }
+    Inventory[invPer] = m;
     invPer++;
 }
 

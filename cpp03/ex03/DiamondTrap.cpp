@@ -2,13 +2,23 @@
 
 //vtable and vpointer
 
-DiamondTrap::DiamondTrap(const std::string &nname) : ClapTrap(nname + "_clap_name"), ScavTrap(nname), FragTrap(nname){ 
+DiamondTrap::DiamondTrap() : ClapTrap("Unnamed_clap_name"), ScavTrap(), FragTrap(){
+    name = "Unnamed";
+    std::cout << "DiamondTrap default constructed\n";
+    HitPoints = getInitialHP();
+    EnergyPoints = getInitialEP();
+    AttackDmg = getInitialAttackDMG();
+}
+
+DiamondTrap::DiamondTrap(const std::string &nname) : ClapTrap(nname + "_clap_name"), 
+    ScavTrap(nname), 
+    FragTrap(nname){ 
+
     name = nname;
-    std::cout << FragTrap::name << std::endl;
     std::cout << "DiamondTrap " << name << " constructed\n";
-    HitPoints = FragTrap::HitPoints;
-    EnergyPoints = ScavTrap::EnergyPoints; 
-    AttackDmg = FragTrap::AttackDmg;
+    HitPoints = getInitialHP();
+    EnergyPoints = getInitialEP();
+    AttackDmg = getInitialAttackDMG();
 }
 
 DiamondTrap::~DiamondTrap(){
@@ -35,6 +45,16 @@ void DiamondTrap::attack(const std::string& target){
 }
 
 void DiamondTrap::whoAmI(){
-    std::cout << "I am " << name << std::endl;
-    std::cout << "My ClapTrap is " << ClapTrap::name << std::endl;
+    std::cout << "I am " << name << '\n';
+    std::cout << "My ClapTrap name is " << ClapTrap::name << '\n';
+}
+
+unsigned int DiamondTrap::getInitialHP(){
+    return FragTrap::getInitialHP();
+}
+unsigned int DiamondTrap::getInitialEP(){
+    return ScavTrap::getInitialEP();
+}
+unsigned int DiamondTrap::getInitialAttackDMG(){
+    return FragTrap::getInitialAttackDMG();
 }

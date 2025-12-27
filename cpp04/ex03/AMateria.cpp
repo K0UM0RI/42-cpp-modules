@@ -11,6 +11,7 @@ AMateria::AMateria(AMateria const &copied){
 AMateria::AMateria(std::string const & type){
     this->type = type;
 }
+
 AMateria &AMateria::operator=(AMateria const &right){
     (void)right;
     return (*this);

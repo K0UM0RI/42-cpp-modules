@@ -1,38 +1,46 @@
-#include "ClapTrap.hpp"
-#include "ScavTrap.hpp"
 #include "FragTrap.hpp"
+#include "ScavTrap.hpp"
 
 int main()
 {
-    std::cout << "=== ClapTrap Test ===" << std::endl;
-    ClapTrap clap("Clappy");
-    clap.attack("Target");
-    clap.takeDamage(5);
-    clap.beRepaired(3);
-    std::cout << std::endl;
+    FragTrap Raph("Raph");
+    FragTrap Mike("Mike");
+    FragTrap Leo("Leo");
+    FragTrap Don("Don");
+    
+    std::cout << '\n';
 
-    std::cout << "=== ScavTrap Test ===" << std::endl;
-    ScavTrap scav("Scavvy");
-    scav.attack("Enemy");
-    scav.takeDamage(30);
-    scav.beRepaired(10);
-    scav.guardGate();
-    std::cout << std::endl;
+    ScavTrap Ninja("Ninja");
+    ScavTrap Shredder("Shredder");
+    std::cout << '\n';
 
-    std::cout << "=== FragTrap Test ===" << std::endl;
-    FragTrap frag("Fraggy");
-    frag.attack("Villain");
-    frag.takeDamage(40);
-    frag.beRepaired(20);
-    frag.highFivesGuys();
-    std::cout << std::endl;
 
-    std::cout << "=== Stats Comparison ===" << std::endl;
-    std::cout << "ClapTrap: 10 HP, 10 Energy, 0 Attack" << std::endl;
-    std::cout << "ScavTrap: 100 HP, 50 Energy, 20 Attack" << std::endl;
-    std::cout << "FragTrap: 100 HP, 100 Energy, 30 Attack" << std::endl;
-    std::cout << std::endl;
+    Shredder.guardGate();
+    Raph.attack("Shredder");
+    Shredder.takeDamage(0);
 
-    std::cout << "=== Destruction Order ===" << std::endl;
-    return 0;
+    std::cout << '\n';
+
+    Ninja.attack("Raph");
+    Raph.takeDamage(5);
+
+    std::cout << '\n';
+
+    Leo.attack("Ninja");
+    Ninja.takeDamage(12);
+
+    std::cout << '\n';
+
+    Ninja.attack("Leo");
+
+    Mike.attack("Ninja");
+    Ninja.takeDamage(6);
+
+    Mike.highFivesGuys();
+
+    std::cout << '\n';
+
+    Raph.beRepaired(3);
+
+    std::cout << '\n';
 }

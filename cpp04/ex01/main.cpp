@@ -12,7 +12,7 @@ int main()
         delete zoo[i];
     Animal *a = new Dog();
     Dog b = Dog();
-    Dog c = Dog();
+    Dog c = Dog(b);
 
     delete a;
 }

@@ -24,6 +24,3 @@ A_Animal::~A_Animal(){
 const std::string &A_Animal::getType() const{
     return (type);
 }
-void A_Animal::makeSound()const{
-    std::cout << "Insert animal sound\n";
-}

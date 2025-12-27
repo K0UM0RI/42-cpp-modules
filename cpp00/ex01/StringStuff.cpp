@@ -1,15 +1,6 @@
 #include "StringStuff.hpp"
 
-int StringStuff::isAllAlpha(const std::string& str)
-{
-    for (size_t j = 0; j < str.length(); ++j)
-    {
-        if (!std::isalpha(str[j]))
-            return (0);
-    }
-    return (1);
-}
-int StringStuff::isAllDigits(const std::string& str)
+int StringStuff::IsAllDigits(const std::string& str)
 { 
     for (size_t j = 0; j < str.length(); ++j)
     {
@@ -18,12 +9,12 @@ int StringStuff::isAllDigits(const std::string& str)
     }
     return (1);
 }
-std::string StringStuff::fitInTen(std::string str)
+std::string StringStuff::FitInTen(std::string str)
 {
     if (str.length() == 10)
         return str;
     else if (str.length() < 10)
-        return str + std::string(10 - str.length(), ' ');
+        return std::string(10 - str.length(), ' ') + str; 
     else
-        return str.substr(0, 10 - 1) + ".";
+        return str.substr(0, 9) + ".";
 }

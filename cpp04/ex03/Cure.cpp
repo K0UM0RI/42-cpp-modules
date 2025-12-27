@@ -1,4 +1,4 @@
-#include "cure.hpp"
+#include "Cure.hpp"
 #include "ICharacter.hpp"
 
 Cure::Cure(): AMateria("cure"){

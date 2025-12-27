@@ -1,7 +1,6 @@
 #include "PhoneBook.hpp"
 
-void PhoneBook::resetinput()
-{
+void PhoneBook::resetinput(){
     input[0].clear();
     input[1].clear();
     input[2].clear();
@@ -9,73 +8,78 @@ void PhoneBook::resetinput()
     input[4].clear();
 }
 
-int PhoneBook::Verifyinput()
-{
-    int d = 0;
-    if (input[0].empty() || input[1].empty() || input[2].empty() || input[3].empty() || input[4].empty())
-        return (1);
-    if (!StringStuff::isAllAlpha(input[0]) || !StringStuff::isAllAlpha(input[1]) || !StringStuff::isAllAlpha(input[2]))
+int PhoneBook::Verifyinput(int s){
+    int d;
+
+    d = 0;
+    if (input[s].empty())
     {
-        std::cout << "Names must exclusively include alphabets!" << std::endl;
+        std::cout << "Field cannot be empty!\n";
         return (1);
     }
-    if (input[3][0] == '+')
+    if (s == 3 && input[s][0] == '+')
         d++;
-    std::string phoneToCheck = input[3].substr(d);
-    if (!StringStuff::isAllDigits(phoneToCheck))
+    if (s == 3 && !StringStuff::IsAllDigits(input[3].substr(d)))
     {
-        std::cout << "Phone number must exclusively include digits!" << std::endl;
+        std::cout << "Phone number must exclusively include digits!\n";
         return (1);
     }
     return (0);
 }
 
-void PhoneBook::printContact(int index)
-{
-    std::stringstream ss;
-    ss << index + 1;
-    std::cout << StringStuff::fitInTen(ss.str());
-    std::cout << "|";
-    std::cout << StringStuff::fitInTen(contacts[index].firstname);
-    std::cout << "|";
-    std::cout << StringStuff::fitInTen(contacts[index].lastname);
-    std::cout << "|";
-    std::cout << StringStuff::fitInTen(contacts[index].nickname) << std::endl;
+void PhoneBook::PrintContact(){
+
+    for(int index = 0; index < n; index++){
+        std::stringstream ss;
+        ss << index + 1;
+        std::cout << StringStuff::FitInTen(ss.str());
+        std::cout << "|";
+        std::cout << StringStuff::FitInTen(contacts[index].getFirstName());
+        std::cout << "|";
+        std::cout << StringStuff::FitInTen(contacts[index].getLastName());
+        std::cout << "|";
+        std::cout << StringStuff::FitInTen(contacts[index].getNickName()) << '\n';
+    }
+}
+
+void PhoneBook::PrintContact(Contact Contacts){
+    std::cout << "First Name: " << Contacts.getFirstName() << "\n\n";
+    std::cout << "Last Name: " << Contacts.getLastName()  << "\n\n";
+    std::cout << "NickName: " << Contacts.getNickName()  << "\n\n";
+    std::cout << "Phone Number: " << Contacts.getPhoneNumber()  << "\n\n";
+    std::cout << "Darkest Secret: " << Contacts.getDarkestSecret()  << "\n\n";
 }
 
 PhoneBook::PhoneBook(){
     i = 0;
     n = 0;
+
+    prompts[0] = "Enter first name: ";
+    prompts[1] = "Enter last name: ";
+    prompts[2] = "Enter NickName: ";
+    prompts[3] = "Enter phone number: ";
+    prompts[4] = "Enter darkest secret: ";
+
     resetinput();
 };
-int PhoneBook::ADD()
-{
+
+int PhoneBook::ADD(){
+
     if (i == 8)
         i = 0;
-    std::cout << "Enter first name: " << std::endl;
-    if (!std::getline(std::cin, input[0]))
-        return 1;
-    std::cout << "Enter last name: " << std::endl;
-    if (!std::getline(std::cin, input[1]))
-        return 1;
-    std::cout << "Enter nickname: " << std::endl;
-    if (!std::getline(std::cin, input[2]))
-        return 1;
-    std::cout << "Enter phone number: " << std::endl;
-    if (!std::getline(std::cin, input[3]))
-        return 1;
-    std::cout << "Enter darkest secret: " << std::endl;
-    if (!std::getline(std::cin, input[4]))
-        return 1;
-    
-    if (Verifyinput())
-        return 0;
-    
-    contacts[i].firstname = input[0];
-    contacts[i].lastname = input[1];
-    contacts[i].nickname = input[2];
-    contacts[i].phonenumber = input[3];
-    contacts[i].darkestsecret = input[4];
+    for (int j = 0; j < 5; j++){
+        std::cout << prompts[j];
+        if (!std::getline(std::cin, input[j]))
+            return (1);
+        if (Verifyinput(j))
+            return (0);
+    }
+
+    contacts[i].setFirstName(input[0]);
+    contacts[i].setLastName(input[1]);
+    contacts[i].setNickName(input[2]);
+    contacts[i].setPhoneNumber(input[3]);
+    contacts[i].setDarkestSecret(input[4]);
     
     resetinput();
     i++;
@@ -86,30 +90,29 @@ int PhoneBook::ADD()
 
 int PhoneBook::SEARCH()
 {
-    if (!n)
-    {
+    if (!n){
         std::cout << "PhoneBook empty!!\n";
         return 0;
     }
+
     std::string input;
-    int j = 0;
-    while (j < n)
-        printContact(j++);
-    std::cout << "type the contact index 0-" << n << std::endl;
+
+    PrintContact();
+    std::cout << "type the contact index 1-" << n << "\n>";
     if(!std::getline(std::cin, input))
        return 1;
-    if (input.empty() || input[1] || !StringStuff::isAllDigits(input))
+    if (input.empty() || input[1] || !StringStuff::IsAllDigits(input))
     {
-        std::cout << "invalid index"  << std::endl;
+        std::cout << "invalid index" << '\n';
         return 0;
     }
     int index = std::atoi(input.c_str());
     if (index > 8 || index < 1 || index > n)
     {
-        std::cout << "invalid index" << std::endl;
+        std::cout << "invalid index\n";
         return 0;
     }
-    printContact(index - 1);
+    PrintContact(contacts[index - 1]);
     return 0;
 }
 
@@ -117,13 +120,14 @@ int main()
 {
     int i;
     PhoneBook mypb;
-    std::cout << "Welcome to Phonebook" << std::endl;
+    std::cout << "Welcome to Phonebook\n";
     std::string input;
     i = 0;
     while (1)
     {
-        std::cout << "enter one of three commands: ADD, SEARCH OR EXIT" << std::endl;
-        if(!std::getline(std::cin, input)) return 1;
+        std::cout << "enter one of three commands: ADD, SEARCH OR EXIT\n>";
+        if(!std::getline(std::cin, input))
+            return 1;
         if (input == "ADD")
             i = mypb.ADD();
         else if (input == "SEARCH")
@@ -131,7 +135,7 @@ int main()
         else if (input == "EXIT")
             return (0);
         else
-            std::cout << "Invalid Command" << std::endl;
+            std::cout << "Invalid Command\n";
         if (i)
             return 1;
     }

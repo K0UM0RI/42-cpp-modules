@@ -1,13 +1,19 @@
 cpp = c++
 cppflags = -Wall -Wextra -Werror -std=c++98
-NAME = polymorphism
-SRC= main.cpp AMateria.cpp ice.cpp cure.cpp Character.cpp MateriaSource.cpp
+NAME = Interface
+SRC = main.cpp AMateria.cpp Character.cpp Cure.cpp Ice.cpp MateriaSource.cpp
+OBJ = $(SRC:.cpp=.o)
 all: $(NAME)
 
-$(NAME): $(SRC)
-	$(cpp) $(cppflags) $(SRC) -o $(NAME)
+$(NAME): $(OBJ)
+	$(cpp) $(cppflags) $(OBJ) -o $@
 
+%.o: %.cpp
+	$(cpp) $(cppflags) -c $< -o $@ 
 clean:
-	rm $(NAME)
+	rm -f $(OBJ)
 
-re: clean all
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all

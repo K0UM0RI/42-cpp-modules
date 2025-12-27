@@ -13,6 +13,8 @@ class MateriaSource : public IMateriaSource
         MateriaSource(MateriaSource const & other);
         MateriaSource & operator=(MateriaSource const & rhs);
         virtual ~MateriaSource();
+
+        void cleanInventory();
         
         void learnMateria(AMateria*);
         AMateria* createMateria(std::string const & type);
