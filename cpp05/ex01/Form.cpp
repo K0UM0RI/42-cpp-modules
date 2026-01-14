@@ -12,7 +12,8 @@ Form::Form(const Form &c):
 }
 
 Form &Form::operator=(const Form &c){
-    (void)c;
+    if (this != &c)
+        _signed = c._signed;
     return (*this);
 }
 
@@ -45,7 +46,7 @@ int Form::getExecGrade() const{
     return execGrade;
 }
 
-void Form::beSigned(Bureaucrat &b){
+void Form::beSigned(const Bureaucrat &b){
     if (b.getGrade() <= signGrade)
         _signed = 1;
     else 

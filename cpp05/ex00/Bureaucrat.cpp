@@ -9,7 +9,8 @@ Bureaucrat::Bureaucrat(const Bureaucrat &c): name(c.name){
 }
 
 Bureaucrat &Bureaucrat::operator=(const Bureaucrat &c){
-    c.getGrade();
+    if (this != &c)
+        grade = c.grade;
     return (*this);
 }
 
@@ -33,15 +34,15 @@ int Bureaucrat::getGrade() const{
 }
 
 void Bureaucrat::increment(){
-    grade--;
-    if (grade < 1)
+    if (grade - 1 < 1)
         throw GradeTooHighException();
+    grade--;
 }
 
 void Bureaucrat::decrement(){
-    grade++;
-    if (grade > 150)
+    if (grade + 1 > 150)
         throw GradeTooLowException();
+    grade++;
 }
 
 std::ostream &operator<<(std::ostream &os, const Bureaucrat &b) {
