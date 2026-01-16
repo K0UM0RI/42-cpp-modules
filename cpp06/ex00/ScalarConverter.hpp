@@ -5,23 +5,14 @@
 #include <string>
 #include <cstdlib>
 #include <cmath>
+#include <climits>
+#include <limits> 
+#include <cfloat>
+#include <iomanip>
 
 class ScalarConverter{
     public:
-        template <typename T>
-            static T convert(const std::string &literal);
+        static void convert(const std::string &literal);
 };
-
-template<>
-char ScalarConverter::convert(const std::string &literal);
-
-template<>
-int ScalarConverter::convert(const std::string &literal);
-
-template<>
-float ScalarConverter::convert(const std::string &literal);
-
-template<>
-double ScalarConverter::convert(const std::string &literal);
 
 #endif

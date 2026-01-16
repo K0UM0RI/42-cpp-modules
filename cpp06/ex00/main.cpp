@@ -1,8 +1,8 @@
 #include "ScalarConverter.hpp"
 
-int main()
+int main(int ac, char **av)
 {
-    std::string ss = "-inf";
-    double i = ScalarConverter::convert<double>(ss);
-    std::cout << i << std::endl;
+    if (ac == 2)
+        ScalarConverter::convert(av[1]);
+ 
 }
