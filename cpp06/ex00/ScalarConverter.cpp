@@ -90,6 +90,13 @@ static bool handleInfs(const std::string &literal)
 static bool handlechar(const std::string &literal){
 	char c;
 
+	if (literal.empty()){
+		std::cout << "char: impossible\n";
+        std::cout << "int: impossible\n";
+        std::cout << "float: impossible\n";
+        std::cout << "double: impossible\n";
+        return 1;
+	}
 	if (literal.length() == 1 && !std::isdigit(*(literal.c_str()))){
 		c = *(literal.c_str());
 		std::cout << "char: " << '\'' << c << '\'' << "\n";
@@ -148,9 +155,11 @@ static bool handlefloat(const std::string &literal){
 
 	helper = std::strtod(literal.c_str(), &helper_ptr);
 
-	if (*helper_ptr != 'f' || helper > FLT_MAX || helper < -FLT_MAX)
+	if (*helper_ptr != 'f')
 		return 0;
-	if (*helper_ptr != '\0' && !(*helper_ptr == 'f' && !*(helper_ptr + 1) && notint(literal.substr(0, literal.length() - 1))))
+	if (*helper_ptr != '\0' &&(
+			!(*helper_ptr == 'f' && !*(helper_ptr + 1) && notint(literal.substr(0, literal.length() - 1)))
+			|| helper > FLT_MAX || helper < -FLT_MAX))
 	{
 		std::cout << "char: impossible\n";
 		std::cout << "int: impossible\n";
@@ -181,10 +190,11 @@ static void handledouble(const std::string &literal){
 	double d;
 	char *helper_ptr;
 
-	d = std::strtod(literal.c_str(), &helper_ptr);
 	errno = 0;
+	d = std::strtod(literal.c_str(), &helper_ptr);
 	if (((d == HUGE_VAL || d == -HUGE_VAL) && errno == ERANGE) || *helper_ptr)
 	{
+		std::cout << "char: impossible\n";
 		std::cout << "int: impossible\n";
 		std::cout << "float: impossible\n";
 		std::cout << "double: impossible\n";

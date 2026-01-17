@@ -8,6 +8,9 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(cpp) $(cppflags) $(OBJ) -o $@
 
+%.o: %.cpp
+	$(cpp) $(cppflags) -c $< -o $@
+
 clean:
 	rm -f $(OBJ)
 
