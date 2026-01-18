@@ -1,5 +1,5 @@
-#ifndef FUNC_HPP
-#define FUNC_HPP
+#ifndef IDENTIFY_HPP
+#define IDENTIFY_HPP
 
 #include "Base.hpp"
 #include "A.hpp"

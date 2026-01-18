@@ -1,7 +1,7 @@
 cpp = c++
 cppflags = -Wall -Wextra -Werror -std=c++98
 NAME = Identify
-SRC = Func.cpp main.cpp Base.cpp
+SRC = Identify.cpp main.cpp Base.cpp
 OBJ = $(SRC:.cpp=.o)
 all: $(NAME)
 

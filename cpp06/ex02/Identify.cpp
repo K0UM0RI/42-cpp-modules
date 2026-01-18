@@ -1,4 +1,4 @@
-#include "Func.hpp"
+#include "Identify.hpp"
 
 Base * generate(void){
     std::srand(std::time(0));

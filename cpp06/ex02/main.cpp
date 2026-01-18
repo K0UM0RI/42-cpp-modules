@@ -1,4 +1,4 @@
-#include "Func.hpp"
+#include "Identify.hpp"
 
 int main(){
     Base *b = generate();
