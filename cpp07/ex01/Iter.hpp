@@ -3,13 +3,8 @@
 
 #include <iostream>
 
-template<typename T>
-void print(T &c){
-    std::cout << c << std::endl;
-}
-
 template<typename arr, typename length, typename func>
-void iter(const arr &ar, length l, func &f){
+void iter(arr ar, length l, func f){
     for (int i = 0; i < l; i++)
         f(ar[i]);
 }
