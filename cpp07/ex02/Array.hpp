@@ -23,8 +23,8 @@ class Array{
         };
 
         Array(){
-            array = new T[1];
-            _size = 1;
+            array = NULL;
+            _size = 0;
         }
 
         Array(unsigned int u){
@@ -37,6 +37,12 @@ class Array{
             array = new T[_size];
             if (_size > 0)
                 copyarr(array, a.array, _size);
+        }
+
+        ~Array()
+        {
+            if (array)
+                delete[] array;
         }
 
         Array &operator=(const Array &a){

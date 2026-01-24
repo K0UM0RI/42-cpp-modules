@@ -3,46 +3,25 @@
 
 int main()
 {
-    // Test default constructor
-    Array<int> empty;
-    std::cout << "Empty array size: " << empty.size() << std::endl;
-
-    // Test constructor with size
     Array<int> arr(5);
-    std::cout << "Array size: " << arr.size() << std::endl;
-
-    // Test accessing elements
-    for (unsigned int i = 0; i < 5; i++)
-        arr[i] = i * 10;
-
-    std::cout << "Array elements: ";
-    for (unsigned int i = 0; i < 5; i++)
-        std::cout << arr[i] << " ";
-    std::cout << std::endl;
-
-    // Test copy constructor
-    Array<int> copy(arr);
-    std::cout << "Copy array size: " << copy.size() << std::endl;
-    std::cout << "Copy elements: ";
-    for (unsigned int i = 0; i < 5; i++)
-        std::cout << copy[i] << " ";
-    std::cout << std::endl;
-
-    // Test assignment operator
-    Array<int> assigned;
-    assigned = arr;
-    std::cout << "Assigned array size: " << assigned.size() << std::endl;
-
-    // Test with strings
-    Array<std::string> strArr(3);
-    strArr[0] = "Hello";
-    strArr[1] = "World";
-    strArr[2] = "!";
     
-    std::cout << "String array: ";
-    for (unsigned int i = 0; i < 3; i++)
-        std::cout << strArr[i] << " ";
-    std::cout << std::endl;
-
+    arr[0] = 42;
+    arr[4] = 99;
+    
+    std::cout << "arr[0]: " << arr[0] << std::endl;
+    std::cout << "arr[4]: " << arr[4] << std::endl;
+    
+    try {
+        std::cout << arr[5] << std::endl;
+    } catch (std::exception &e) {
+        std::cout << "Exception: " << e.what();
+    }
+    
+    Array<int> copy(arr);
+    copy[0] = 100;
+    
+    std::cout << "Original arr[0]: " << arr[0] << std::endl;
+    std::cout << "Copy arr[0]: " << copy[0] << std::endl;
+    
     return 0;
 }
