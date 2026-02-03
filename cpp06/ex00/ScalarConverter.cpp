@@ -1,5 +1,16 @@
 #include "ScalarConverter.hpp"
 
+static bool willPrintScientific(double d) {
+    double abs_d = std::abs(d);
+
+    if (d == 0.0) return false;
+
+    if (abs_d >= 1000000.0 || abs_d < 0.0001) {
+        return true;
+    }
+    return false;
+}
+
 static bool handleInfs(const std::string &literal)
 {
 	if (literal == "-inff" || literal == "+inff" || literal == "nanf"
@@ -19,73 +30,6 @@ static bool handleInfs(const std::string &literal)
 	}
 	return (0);
 }
-// void ScalarConverter::convert(const std::string &literal){
-//     char c;
-//     int i;
-//     float f;
-//     double d;
-
-// 	if (handleInfs(literal))
-// 		return ;
-// 	if (literal.length() == 1 && !std::isdigit(*(literal.c_str()))){
-// 		c = *(literal.c_str());
-// 		i = static_cast<int>(c);
-// 		f = c;
-// 		d = c;
-// 		std::cout << "char: " << '\'' << c << '\'' << "\n";
-// 		std::cout << "int: " << i << "\n";
-// 		std::cout << "float: " << std::fixed << std::setprecision(1) << f << 'f' <<"\n";
-// 		std::cout << "double: " << d << "\n";
-// 		return;
-// 	}
-// 	else{
-// 		char *k;
-// 		errno = 0;
-// 		d = std::strtod(literal.c_str(), &k);
-// 		if (((d == HUGE_VAL || d == -HUGE_VAL) && errno == ERANGE) || (*k != '\0' && !(*k == 'f' && !*(k + 1))))
-// 		{
-// 			std::cout << "char: impossible\n";
-// 			std::cout << "int: impossible\n";
-// 			std::cout << "float: impossible\n";
-// 			std::cout << "double: impossible\n";
-// 			return ;
-// 		}
-// 		if (d > FLT_MAX || d < -FLT_MAX)
-// 		{
-// 			std::cout << "char: impossible\n";
-// 			std::cout << "int: impossible\n";
-// 			std::cout << "float: impossible\n";
-// 			std::cout << "double: " << d << "\n";
-// 			return ;
-// 		}
-// 		f = d;
-// 		if (d > INT_MAX || d < INT_MIN)
-// 		{
-// 			std::cout << "char: impossible\n";
-// 			std::cout << "int: impossible\n";
-// 			std::cout << "float: " << std::fixed << std::setprecision(1) << f << 'f' <<"\n";
-// 			std::cout << "double: " << d << "\n";
-// 			return ;
-// 		}
-// 		i = d;
-// 		if (d < 32 || d > 126)
-// 		{
-// 			if (d >= -128 && d <= 127)
-// 				std::cout << "char: Non displayable\n";
-// 			else
-// 				std::cout << "char: impossible\n";
-// 			std::cout << "int: " << i << "\n";
-// 			std::cout << "float: "  << std::fixed << std::setprecision(1) << f << 'f' <<"\n";
-// 			std::cout << "double: " << d << "\n";
-// 			return ;
-// 		}
-// 		c = static_cast<char>(d);
-// 		std::cout << "char: " << '\'' << c << '\'' << "\n";
-// 		std::cout << "int: " << i << "\n";
-// 		std::cout << "float: " << std::fixed << std::setprecision(1) << f << 'f' <<"\n";
-// 		std::cout << "double: " << d << "\n";
-// 	}
-// }
 
 static bool handlechar(const std::string &literal){
 	char c;
@@ -101,8 +45,8 @@ static bool handlechar(const std::string &literal){
 		c = *(literal.c_str());
 		std::cout << "char: " << '\'' << c << '\'' << "\n";
 		std::cout << "int: " << static_cast<int>(c) << "\n";
-		std::cout << "float: " << std::fixed << std::setprecision(1) << static_cast<float>(c) << 'f' <<"\n";
-		std::cout << "double: " << static_cast<double>(c) << "\n";
+		std::cout << "float: " << static_cast<float>(c) << ".0f" <<"\n";
+		std::cout << "double: " << static_cast<double>(c) << ".0\n";
 		return 1;
 	}
 	return 0;
@@ -143,8 +87,14 @@ static bool handleint(const std::string &literal){
 	else 
 		std::cout << "char: " << '\'' << static_cast<char>(i) << '\'' << "\n";
 	std::cout << "int: " << i << "\n";
-	std::cout << "float: " << std::fixed << std::setprecision(1) << static_cast<float>(i) << 'f' <<"\n";
-	std::cout << "double: " << static_cast<double>(i) << "\n";
+	std::cout << "float: " << static_cast<float>(i);
+	if (!willPrintScientific(i))
+		std::cout << ".0";
+	std::cout << "f\n";
+	std::cout << "double: " << static_cast<double>(i);
+	if (!willPrintScientific(i))
+		std::cout << ".0";
+	std::cout << "\n";
 	return 1;
 }
 
@@ -181,8 +131,16 @@ static bool handlefloat(const std::string &literal){
 		std::cout << "int: impossible\n";
 	else
 		std::cout << "int: " << static_cast<int>(f) << "\n";
-	std::cout << "float: " << std::fixed << std::setprecision(1) << f << 'f' <<"\n";
-	std::cout << "double: " << static_cast<double>(f) << "\n";	
+
+	std::cout << "float: " << f;
+    if (f - std::floor(f) == 0 && !willPrintScientific(f))
+        std::cout << ".0";
+    std::cout << "f\n";
+
+    std::cout << "double: " << static_cast<double>(f);
+    if (f - std::floor(f) == 0 && !willPrintScientific(f))
+        std::cout << ".0";
+    std::cout << "\n";
 	return 1;
 }
 
@@ -216,8 +174,17 @@ static void handledouble(const std::string &literal){
 	if (d > FLT_MAX || d < -FLT_MAX)
 		std::cout << "float: impossible\n";
 	else
-		std::cout << "float: " << std::fixed << std::setprecision(1) << static_cast<float>(d) << 'f' <<"\n";
-	std::cout << "double: " << d << "\n";
+	{
+		std::cout << "float: " << static_cast<float>(d);
+    	if (d - std::floor(d) == 0 && !willPrintScientific(d))
+    	    std::cout << ".0";
+    	std::cout << "f\n";
+	}
+
+	std::cout << "double: " << d;
+    if (d - std::floor(d) == 0 && !willPrintScientific(d))
+        std::cout << ".0";
+    std::cout << "\n";
 }
 
 void ScalarConverter::convert(const std::string &literal){

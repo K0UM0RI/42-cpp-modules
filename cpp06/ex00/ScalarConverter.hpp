@@ -9,6 +9,7 @@
 #include <limits> 
 #include <cfloat>
 #include <iomanip>
+#include <cerrno>
 
 class ScalarConverter{
     private:
