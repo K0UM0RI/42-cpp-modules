@@ -1,6 +1,6 @@
 #include "Identify.hpp"
 
-Base * generate(void){
+Base *generate(){
     std::srand(std::time(0));
 
     int i = rand() % 3;
@@ -37,11 +37,9 @@ void identify(Base& p){
     try {
         switch (i){
             case 0:
-            {
                 (void)dynamic_cast<A &>(p);
                 std::cout << "Object is of type A\n";
                 break;
-            }
             case 1:
                 (void)dynamic_cast<B &>(p);
                 std::cout << "Object is of type B\n";

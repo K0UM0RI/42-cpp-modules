@@ -4,8 +4,9 @@ int main()
 {
     Data lala;
 
-    lala.lala = "dada";
+    lala.lala = "ENCRYPT!!";
 
-    std::cout << &lala << std::endl;
-    std::cout << Serializer::deserialize(Serializer::serialize(&lala)) << std::endl;
+    uintptr_t ptr = Serializer::serialize(&lala);
+    std::cout << Serializer::deserialize(ptr)->lala << std::endl;
+
 }
