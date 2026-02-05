@@ -3,9 +3,9 @@
 
 #include <iostream>
 
-template<typename arr, typename length, typename func>
-void iter(arr ar, length l, func f){
-    for (int i = 0; i < l; i++)
+template<typename arr, typename func>
+void iter(arr *ar, const size_t l, func f){
+    for (size_t i = 0; i < l; i++)
         f(ar[i]);
 }
 
