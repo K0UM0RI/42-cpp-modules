@@ -7,4 +7,15 @@
 #include <sstream>
 #include <string>
 
+class RPN{
+    private:
+        std::stack<char> op;
+        std::string elem;
+
+        void calculateRes();
+        void insertReverse(std::stringstream &ss);
+    public:
+        RPN(char *av);
+};
+
 #endif
