@@ -1,0 +1,19 @@
+#ifndef PMERGEME_HPP
+#define PMERGEME_HPP
+
+#include <vector>
+#include <string>
+
+class PmergeMe{
+    private:
+        std::vector<int> input;
+    public:
+        PmergeMe(char **av);
+
+};
+
+
+
+
+
+#endif
