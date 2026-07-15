@@ -1,29 +1,28 @@
-#include <PmergeMe.hpp>
+#include "PmergeMe.hpp"
 
-static int notint(const std::string &literal){
+static int notInt(char *av){
 	size_t i = 0;
 
-	if (literal[0] == '+' || literal[0] == '-')
+	if (av[0] == '+' || av[0] == '-')
 		i++;
-    if (i == literal.length())
-        return 1;
-        
-    while (literal[i])
+	while (av[i])
 	{
-		if (!std::isdigit(literal[i]))
+		if (!std::isdigit(av[i]))
 			return 1;
 		i++;
 	}
-
-    double d = std::strtod(literal.c_str(), NULL);
-
-    if (d > INT_MAX or d < INT_MIN)
-        return 1;
-        
-    return 0;
+	return 0;
 }
 
 PmergeMe::PmergeMe(char **av){
     int i = 1;
-    while (av)
+    double helper;
+
+    while (av[i]){
+        helper = std::strtod(av[i], NULL);
+        if (notInt(av[i]) || helper > INT_MAX || helper < 0)
+            throw std::runtime_error("bad input");
+        input.push_back(static_cast<int>(helper));
+        i++;
+    }
 }

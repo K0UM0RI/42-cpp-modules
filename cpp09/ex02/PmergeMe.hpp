@@ -3,6 +3,11 @@
 
 #include <vector>
 #include <string>
+#include <exception>
+#include <climits>
+#include <iomanip>
+#include <cstdlib>
+#include <iostream>
 
 class PmergeMe{
     private:
