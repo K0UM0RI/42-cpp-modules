@@ -71,14 +71,47 @@ PmergeMe::PmergeMe(char **av){
 
 }
 
+std::vector<int> mergeSort(std::vector<int> vec){
+	if (vec.size() <= 1)
+		return vec;
+
+	int mid = vec.size() / 2;
+	std::vector<int> left(vec.begin(), vec.begin() + mid);
+	std::vector<int> right(vec.begin() + mid, vec.end());
+
+	left = mergeSort(left);
+	right = mergeSort(right);
+
+	std::size_t i = 0, j = 0;
+	std::vector<int> res;
+	while (i < left.size() && j < right.size()){
+		if (left[i] <= right[j]){
+            res.push_back(left[i]);
+            ++i;
+		}
+        else{
+            res.push_back(right[j]);
+            ++j;
+		}
+	}
+	if (i < left.size())
+		res.insert(res.end(), left.begin(), left.end());
+	if (j < right.size())
+		res.insert(res.end(), right.begin(), right.end());
+	
+	return res;
+}
+
 
 void PmergeMe::sortVec(std::vector<int> &vec){
 
 	struct timeval start, end;
+	std::vector<int> dummy = cont1;
+    mergeSort(dummy);
     gettimeofday(&start, NULL);
 
-    (void)vec;
-            
+    vec = mergeSort(vec);
+
 
     gettimeofday(&end, NULL);
 
@@ -90,6 +123,7 @@ void PmergeMe::sortVec(std::vector<int> &vec){
 
 void PmergeMe::sortDeq(std::deque<int> &deq){
 	struct timeval start, end;
+
     gettimeofday(&start, NULL);
 
     (void)deq;
