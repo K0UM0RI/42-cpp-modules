@@ -9,13 +9,14 @@
 #include <cstdlib>
 #include <iostream>
 #include <list>
+#include <deque>
 #include <sstream>
-#include <ctime>
+#include <sys/time.h> 
 
 
 // define container type (VEC: for vector, LIST: for list, DEQ: for deque)
 #define USE_VEC1
-#define USE_LIST2
+#define USE_DEQ2
 
 #define PRINTLIMIT 4
 
@@ -53,10 +54,6 @@ class PmergeMe{
         container2 cont2;
 
         template <typename T>
-        void sort(T data) {
-            
-        }
-        template <typename T>
         void print(T data) {
             for(typename T::const_iterator it = data.begin(); it != data.end(); ++it) {
                 if (it - data.begin() == PRINTLIMIT)
@@ -71,9 +68,13 @@ class PmergeMe{
 
         
 
-        std::string timemsg1;
-        std::string timemsg2;
-        void formTimemsg();
+        std::string timemsg;
+        double elapsed;
+        void formTimemsg(int i);
+
+        void sortVec(std::vector<int> &vec);
+        void sortDeq(std::deque<int> &deq);
+        void sortList(std::list<int> &list);
     public:
         PmergeMe(char **av);
 

@@ -14,13 +14,18 @@ static int notInt(char *av){
 		return 0;
 }
 
-void PmergeMe::formTimemsg(){
+void PmergeMe::formTimemsg(int i){
 	std::ostringstream oss;
     oss << "Time to process a range of " <<  cont1.size() << " elements with ";
 
-	timemsg1 = oss.str() + CONT1TYPE + " : \n";
-	timemsg2 = oss.str() + CONT2TYPE + " : \n";
+	if (i == 1)
+		oss << CONT1TYPE;
+	else
+		oss << CONT2TYPE;
+	oss << " : " << elapsed << " us" << std::endl;
+	timemsg = oss.str();
 
+	i++;
 }
 
 PmergeMe::PmergeMe(char **av){
@@ -36,18 +41,76 @@ PmergeMe::PmergeMe(char **av){
         i++;
     }
 
-	std::string timemsg =   + " elements with ";
-
 	std::cout << "before:";
 	print(cont1);
 
-	sort(cont1);
-	sort(cont2);
+	#ifdef USE_VEC1
+		sortVec(cont1);
+	#elif defined(USE_DEQ1)
+		sortDeq(cont1);
+	#elif defined(USE_LIST1)
+		sortList(cont1);
+	#endif
+	
 
 	std::cout << "after:";
 	print(cont1);
 
-	formTimemsg();
-	std::cout << timemsg1 << timemsg2;
+	formTimemsg(1);
+	std::cout << timemsg;
 
+	#ifdef USE_VEC2
+		sortVec(cont2);
+	#elif defined(USE_DEQ2)
+		sortDeq(cont2);
+	#elif defined(USE_LIST2)
+		sortList(cont2);
+	#endif
+	formTimemsg(2);
+	std::cout << timemsg;
+
+}
+
+
+void PmergeMe::sortVec(std::vector<int> &vec){
+
+	struct timeval start, end;
+    gettimeofday(&start, NULL);
+
+    (void)vec;
+            
+
+    gettimeofday(&end, NULL);
+
+    long seconds = end.tv_sec - start.tv_sec;
+    long microseconds = end.tv_usec - start.tv_usec;
+    elapsed = seconds * 1000000.0 + microseconds;
+
+}
+
+void PmergeMe::sortDeq(std::deque<int> &deq){
+	struct timeval start, end;
+    gettimeofday(&start, NULL);
+
+    (void)deq;
+            
+
+    gettimeofday(&end, NULL);
+
+    long seconds = end.tv_sec - start.tv_sec;
+    long microseconds = end.tv_usec - start.tv_usec;
+    elapsed = seconds * 1000000.0 + microseconds;
+}
+
+void PmergeMe::sortList(std::list<int> &li){
+	struct timeval start, end;
+    gettimeofday(&start, NULL);
+
+    (void)li;      
+
+    gettimeofday(&end, NULL);
+
+    long seconds = end.tv_sec - start.tv_sec;
+    long microseconds = end.tv_usec - start.tv_usec;
+    elapsed = seconds * 1000000.0 + microseconds;
 }
