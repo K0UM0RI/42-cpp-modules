@@ -35,7 +35,7 @@ void RPN::calculateRes()
             case '-':
             res = cur.top() - tmp; cur.pop(); cur.push(res); break;
             case '*':
-            res = cur.top() * tmp; cur.pop(); cur.push(res); break;
+            res = cur.top() *tmp; cur.pop(); cur.push(res); break;
             case '/': if (tmp == 0) throw std::runtime_error("bad input");
             res = cur.top() / tmp; cur.pop(); cur.push(res); break;
             default: throw std::runtime_error("bad input");
@@ -54,6 +54,9 @@ void RPN::insertReverse(std::stringstream &ss){
     if (line.length() > 1)
         throw std::runtime_error("bad input");
     char helper = line[0];
+    
     insertReverse(ss);
+
     op.push(helper);
+    
 }
