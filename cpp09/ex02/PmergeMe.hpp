@@ -13,12 +13,13 @@
 #include <sstream>
 #include <sys/time.h> 
 
+std::vector<int> mergeSort(std::vector<int> vec);
 
 // define container type (VEC: for vector, LIST: for list, DEQ: for deque)
 #define USE_VEC1
 #define USE_VEC2
 
-#define PRINTLIMIT 4
+#define PRINTLIMIT 8
 
 #ifdef USE_VEC1
     typedef std::vector<int> container1;

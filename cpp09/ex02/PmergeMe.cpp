@@ -41,6 +41,10 @@ PmergeMe::PmergeMe(char **av){
         i++;
     }
 
+	// cont1.reserve(cont1.size());
+	// cont2.reserve(cont1.size());
+
+
 	std::cout << "before:";
 	print(cont1);
 
@@ -69,37 +73,6 @@ PmergeMe::PmergeMe(char **av){
 	formTimemsg(2);
 	std::cout << timemsg;
 
-}
-
-std::vector<int> mergeSort(std::vector<int> vec){
-	if (vec.size() <= 1)
-		return vec;
-
-	int mid = vec.size() / 2;
-	std::vector<int> left(vec.begin(), vec.begin() + mid);
-	std::vector<int> right(vec.begin() + mid, vec.end());
-
-	left = mergeSort(left);
-	right = mergeSort(right);
-
-	std::size_t i = 0, j = 0;
-	std::vector<int> res;
-	while (i < left.size() && j < right.size()){
-		if (left[i] <= right[j]){
-            res.push_back(left[i]);
-            ++i;
-		}
-        else{
-            res.push_back(right[j]);
-            ++j;
-		}
-	}
-	if (i < left.size())
-		res.insert(res.end(), left.begin(), left.end());
-	if (j < right.size())
-		res.insert(res.end(), right.begin(), right.end());
-	
-	return res;
 }
 
 

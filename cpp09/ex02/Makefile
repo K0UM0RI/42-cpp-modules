@@ -1,7 +1,8 @@
 cpp = c++
-cppflags = -Wall -Wextra -Werror -std=c++98
+cppflags = -Wall -Wextra -Werror -std=c++98 -O3
 NAME = PmergeMe
-SRC = main.cpp PmergeMe.cpp
+SRC = main.cpp PmergeMe.cpp \
+		SortImps.cpp
 OBJ = $(SRC:.cpp=.o)
 all: $(NAME)
 
