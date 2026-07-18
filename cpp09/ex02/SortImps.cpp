@@ -62,20 +62,34 @@ void swap(int &i, int &j){
 
 void mergeInsertion(std::vector<int> &v){
 
-	// std::vector<std::vector<int> > pairs;
-	// std::vector<int> pair;
-	// for(std::size_t i = 0; i < v.size(); ++i){
-	// 	pair.push_back(v[i]);
-	// 	if (i % 2 == 1 || i + 1 == v.size())
-	// 	{
-	// 		if (pair.size() == 2){
-	// 			if (pair[1] > pair[0])
-	// 				swap(pair[1], pair[0]);
-	// 		}
-	// 		pairs.push_back(pair);
-	// 		pair.clear();		
-	// 	}
-	// }
+	if(v.size() < 2)
+		return;
+	std::vector<std::vector<int> > pairs;
+	std::vector<int> pair;
+	std::vector<int> bbcs;
+	for(std::size_t i = 0; i < v.size(); ++i){
+		pair.push_back(v[i]);
+		if (i % 2 == 1 || i + 1 == v.size())
+		{
+			if (pair.size() == 2){
+				if (pair[1] > pair[0])
+					swap(pair[1], pair[0]);
+				bbcs.push_back(pair[0]);
+			}
+			pairs.push_back(pair);
+			pair.clear();		
+		}
+	}
 
+	mergeInsertion(bbcs);
+
+	// for (std::size_t i = 0; i < pairs.size(); ++i){
+	// 	std::cout << pairs[i][0] << std::endl;
+	// 	if (pairs[i].size() > 1)
+	// 		std::cout << pairs[i][1] << std::endl;
+
+	// 	std::cout << "------\n";
+
+	// }
 
 }
