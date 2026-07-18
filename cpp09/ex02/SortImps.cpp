@@ -33,3 +33,49 @@ std::vector<int> mergeSort(std::vector<int> vec){
 
 	return res;
 }
+
+void insertionSort(std::vector<int> &v){
+
+	int *i = v.data();
+	int elem;
+	int y;
+
+	std::size_t x = 1;
+	while (x < v.size()){
+		y = x - 1;
+		elem = *(i + x);
+		while (y >= 0 && *(i + y) > elem){
+			*(i + y + 1) = *(i + y);
+			y--;
+		}
+		*(i + y + 1) = elem;
+		x++;
+	}
+
+	return;
+}
+void swap(int &i, int &j){
+	int tmp = i;
+	i = j;
+	j = tmp;
+}
+
+void mergeInsertion(std::vector<int> &v){
+
+	// std::vector<std::vector<int> > pairs;
+	// std::vector<int> pair;
+	// for(std::size_t i = 0; i < v.size(); ++i){
+	// 	pair.push_back(v[i]);
+	// 	if (i % 2 == 1 || i + 1 == v.size())
+	// 	{
+	// 		if (pair.size() == 2){
+	// 			if (pair[1] > pair[0])
+	// 				swap(pair[1], pair[0]);
+	// 		}
+	// 		pairs.push_back(pair);
+	// 		pair.clear();		
+	// 	}
+	// }
+
+
+}

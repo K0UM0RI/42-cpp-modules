@@ -1,5 +1,5 @@
 cpp = c++
-cppflags = -Wall -Wextra -Werror -std=c++98 -O3
+cppflags = -Wall -Wextra -Werror -std=c++98 
 NAME = PmergeMe
 SRC = main.cpp PmergeMe.cpp \
 		SortImps.cpp

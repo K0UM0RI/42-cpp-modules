@@ -48,13 +48,7 @@ PmergeMe::PmergeMe(char **av){
 	std::cout << "before:";
 	print(cont1);
 
-	#ifdef USE_VEC1
-		sortVec(cont1);
-	#elif defined(USE_DEQ1)
-		sortDeq(cont1);
-	#elif defined(USE_LIST1)
-		sortList(cont1);
-	#endif
+	sort(cont1);
 	
 
 	std::cout << "after:";
@@ -63,27 +57,25 @@ PmergeMe::PmergeMe(char **av){
 	formTimemsg(1);
 	std::cout << timemsg;
 
-	#ifdef USE_VEC2
-		sortVec(cont2);
-	#elif defined(USE_DEQ2)
-		sortDeq(cont2);
-	#elif defined(USE_LIST2)
-		sortList(cont2);
-	#endif
+	sort(cont2);
+
 	formTimemsg(2);
 	std::cout << timemsg;
 
 }
 
 
-void PmergeMe::sortVec(std::vector<int> &vec){
+void PmergeMe::sort(std::vector<int> &vec){
 
 	struct timeval start, end;
 	std::vector<int> dummy = cont1;
     mergeSort(dummy);
     gettimeofday(&start, NULL);
 
-    vec = mergeSort(vec);
+    // vec = mergeSort(vec);
+	// insertionSort(vec);
+
+	mergeInsertion(vec);
 
 
     gettimeofday(&end, NULL);
@@ -94,7 +86,7 @@ void PmergeMe::sortVec(std::vector<int> &vec){
 
 }
 
-void PmergeMe::sortDeq(std::deque<int> &deq){
+void PmergeMe::sort(std::deque<int> &deq){
 	struct timeval start, end;
 
     gettimeofday(&start, NULL);
@@ -109,7 +101,7 @@ void PmergeMe::sortDeq(std::deque<int> &deq){
     elapsed = seconds * 1000000.0 + microseconds;
 }
 
-void PmergeMe::sortList(std::list<int> &li){
+void PmergeMe::sort(std::list<int> &li){
 	struct timeval start, end;
     gettimeofday(&start, NULL);
 

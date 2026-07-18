@@ -14,12 +14,13 @@
 #include <sys/time.h> 
 
 std::vector<int> mergeSort(std::vector<int> vec);
+void insertionSort(std::vector<int> &v);
 
 // define container type (VEC: for vector, LIST: for list, DEQ: for deque)
 #define USE_VEC1
 #define USE_VEC2
 
-#define PRINTLIMIT 8
+#define PRINTLIMIT 30
 
 #ifdef USE_VEC1
     typedef std::vector<int> container1;
@@ -48,6 +49,7 @@ std::vector<int> mergeSort(std::vector<int> vec);
 #endif
 
 
+void mergeInsertion(std::vector<int> &v);
 
 class PmergeMe{
     private:
@@ -73,9 +75,9 @@ class PmergeMe{
         double elapsed;
         void formTimemsg(int i);
 
-        void sortVec(std::vector<int> &vec);
-        void sortDeq(std::deque<int> &deq);
-        void sortList(std::list<int> &list);
+        void sort(std::vector<int> &vec);
+        void sort(std::deque<int> &deq);
+        void sort(std::list<int> &list);
     public:
         PmergeMe(char **av);
 
