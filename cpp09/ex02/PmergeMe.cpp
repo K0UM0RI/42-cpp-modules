@@ -34,7 +34,8 @@ PmergeMe::PmergeMe(char **av){
 
     while (av[i]){
         helper = std::strtod(av[i], NULL);
-        if (notInt(av[i]) || helper > INT_MAX || helper < 0)
+        if (notInt(av[i]) || helper > INT_MAX || helper <  0 \
+			|| std::find(cont1.begin(), cont1.end(), helper) != cont1.end())
             throw std::runtime_error("Error");
         cont1.push_back(static_cast<int>(helper));
         cont2.push_back(static_cast<int>(helper));

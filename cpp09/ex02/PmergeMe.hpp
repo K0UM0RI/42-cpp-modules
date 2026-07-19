@@ -11,7 +11,9 @@
 #include <list>
 #include <deque>
 #include <sstream>
-#include <sys/time.h> 
+#include <sys/time.h>
+#include <algorithm>
+#include <cmath>
 
 std::vector<int> mergeSort(std::vector<int> vec);
 void insertionSort(std::vector<int> &v);

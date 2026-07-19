@@ -54,34 +54,63 @@ void insertionSort(std::vector<int> &v){
 
 	return;
 }
-void swap(int &i, int &j){
-	int tmp = i;
-	i = j;
-	j = tmp;
-}
+
+typedef std::vector<std::pair<int, int> > vecPair;
+
+void generateJSNums(std::vector<int> &js, int size){
+	int jacobNum = 0;
+	int i = 2;
+	while (jacobNum < size){
+		jacobNum = (std::pow(2, i + 1) + std::pow(-1, i)) / 3;
+		js.push_back(jacobNum);
+		std::cout << js.back() << std::endl;
+		++i;
+	}
+} 
 
 void mergeInsertion(std::vector<int> &v){
 
+	int leftOut = - 1;
 	if(v.size() < 2)
 		return;
-	std::vector<std::vector<int> > pairs;
-	std::vector<int> pair;
+	vecPair pairs;
 	std::vector<int> bbcs;
-	for(std::size_t i = 0; i < v.size(); ++i){
-		pair.push_back(v[i]);
-		if (i % 2 == 1 || i + 1 == v.size())
-		{
-			if (pair.size() == 2){
-				if (pair[1] > pair[0])
-					swap(pair[1], pair[0]);
-				bbcs.push_back(pair[0]);
-			}
-			pairs.push_back(pair);
-			pair.clear();		
-		}
+
+	for(std::size_t i = 0; i + 1 < v.size(); i += 2) {
+		int first = v[i];
+		int second = v[i + 1];
+
+		if (second > first)
+			std::swap(first, second);
+			
+		pairs.push_back(std::make_pair(first, second));
+		bbcs.push_back(first);
 	}
 
+	if (v.size() % 2 != 0)
+		leftOut = v.back();
+
 	mergeInsertion(bbcs);
+
+	std::vector<int> ret;
+	std::vector<int> pending;
+
+	for(std::size_t i = 0; i < bbcs.size(); ++i){
+		vecPair::iterator j = pairs.begin();
+		while (j->first != bbcs[i])
+			++j;
+		if (i == 0)
+			ret.push_back(j->second);
+		else
+			pending.push_back(j->second);
+		ret.push_back(j->first);		
+	}
+
+	if (leftOut != -1)
+		pending.push_back(leftOut);
+
+	std::vector<int > jsNums;
+	generateJSNums(jsNums, static_cast<int>(pending.size()));
 
 	// for (std::size_t i = 0; i < pairs.size(); ++i){
 	// 	std::cout << pairs[i][0] << std::endl;
