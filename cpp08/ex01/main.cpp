@@ -1,148 +1,92 @@
 #include "Span.hpp"
 #include <iostream>
-#include <list>
-#include <cstdlib> 
-#include <ctime>
-
-
-#include "Span.hpp"
+#include <vector>
 
 int main()
 {
-    std::cout << "------Subject Test------" << std::endl;
+    std::cout << "test 1: \n";
     try
     {
         Span sp = Span(5);
-
         sp.addNumber(6);
         sp.addNumber(3);
         sp.addNumber(17);
         sp.addNumber(9);
         sp.addNumber(11);
+        std::cout << "shortest span: " << sp.shortestSpan() << std::endl;
+        std::cout <<  "longest span: " << sp.longestSpan() << std::endl;
+    }
+    catch(const std::exception& e)
+    {
+        std::cerr << e.what() << '\n';
+    }
 
-        std::cout << "Shortest: " << sp.shortestSpan() << std::endl;
-        std::cout << "Shortest: " << sp.longestSpan() << std::endl;
-    }
-    catch(const std::exception& e)
-    {
-        std::cerr << e.what() << '\n';
-    }
- 
-    std::cout << "------Test 2------" << std::endl;
+    std::cout << "test 2: \n";
+
     try
     {
-        Span sp2 = Span(1);
-        sp2.addNumber(42);
-        std::cout << "Shortest: " << sp2.shortestSpan() << std::endl;
-        std::cout << "Shortest: " << sp2.longestSpan() << std::endl;
+        std::vector<int> vec;
+        Span sp2(10000);
+        for (int i = 0; i < 10000; i++)
+            vec.push_back(i);
+        sp2.addRange(vec.begin(), vec.end());
+        std::cout <<  "shortest span: " << sp2.shortestSpan() << std::endl;
+        std::cout <<  "longest span: " << sp2.longestSpan() << std::endl;
     }
     catch(const std::exception& e)
     {
         std::cerr << e.what() << '\n';
     }
-    std::cout << "------Test 3------" << std::endl;
+
+    std::cout << "test 3: \n";
+
     try
     {
-        Span sp3 = Span(0);
-        sp3.addNumber(6);
-        std::cout << "Shortest: " << sp3.shortestSpan() << std::endl;
-        std::cout << "Shortest: " << sp3.longestSpan() << std::endl;
+        Span sp3 = Span(1);
+        sp3.addNumber(42);
+        sp3.addNumber(21);
     }
     catch(const std::exception& e)
     {
         std::cerr << e.what() << '\n';
     }
-    std::cout << "------Test 4------" << std::endl;
+
+    std::cout << "test 4: \n";
+
     try
     {
-        Span sp4 = Span(3);
-        sp4.addNumber(6);
-        sp4.addNumber(3);
-        sp4.addNumber(17);
-        sp4.addNumber(42);
-        std::cout << "Shortest: " << sp4.shortestSpan() << std::endl;
-        std::cout << "Shortest: " << sp4.longestSpan() << std::endl;
+        std::vector<int> vec;
+        Span sp4 = Span(2);
+        vec.push_back(1);
+        vec.push_back(2);
+        vec.push_back(3);
+        sp4.addRange(vec.begin(), vec.end());
     }
     catch(const std::exception& e)
     {
         std::cerr << e.what() << '\n';
     }
-    std::cout << "------Test 5------" << std::endl;
+
+    std::cout << "test 5: \n";
+
     try
     {
         Span sp5 = Span(5);
-        std::cout << "Shortest: " << sp5.shortestSpan() << std::endl;
-        std::cout << "Shortest: " << sp5.longestSpan() << std::endl;
+        sp5.addNumber(1);
+        std::cout <<  "shortest span: " << sp5.shortestSpan() << std::endl;
     }
     catch(const std::exception& e)
     {
         std::cerr << e.what() << '\n';
     }
-    std::cout << "------Test 6------" << std::endl;
-    try
-    {
-        Span sp6(5);
-        sp6.addNumber(5);
-        sp6.addNumber(5);
-        sp6.addNumber(5);
-        std::cout << "Shortest: " << sp6.shortestSpan() << std::endl;
-        std::cout << "Shortest: " << sp6.longestSpan() << std::endl;
-    }
-    catch(const std::exception& e)
-    {
-        std::cerr << e.what() << '\n';
-    }
-    std::cout << "------Test 7" << std::endl;
-    try
-    {
-        Span sp7(5);
 
-        sp7.addNumber(1);
-        sp7.addNumber(100);
-        sp7.addNumber(1000);
-        sp7.addNumber(10000);
-        sp7.addNumber(100000);
+    Span sp(4);
+    sp.addNumber(1);
+    sp.addNumber(2);
+    sp.addNumber(INT_MAX);
+    sp.addNumber(INT_MIN);
+    std::cout << ((std::size_t)INT_MAX - (std::size_t)INT_MIN) << std::endl;
 
-        std::cout << "Shortest: " << sp7.shortestSpan() << std::endl;
-        std::cout << "Longest: " << sp7.longestSpan() << std::endl;
-    }
-    catch (const std::exception& e)
-    {
-        std::cerr << e.what() << std::endl;
-    }
-
-    std::cout << "------Test 8" << std::endl;
-    try
-    {
-        Span sp8(10000);
-
-        for (int i = 0; i < 10000; i++)
-            sp8.addNumber(i);
-
-        std::cout << "Shortest: " << sp8.shortestSpan() << std::endl;
-        std::cout << "Longest: " << sp8.longestSpan() << std::endl;
-    }
-    catch (const std::exception& e)
-    {
-        std::cerr << e.what() << std::endl;
-    }
-    std::cout << "------Test 9: Negative values------" << std::endl;
-
-    try
-    {
-        Span sp9(5);
-
-        sp9.addNumber(-10);
-        sp9.addNumber(-3);
-        sp9.addNumber(4);
-        sp9.addNumber(20);
-        sp9.addNumber(15);
-
-        std::cout << "Shortest: " << sp9.shortestSpan() << std::endl;
-        std::cout << "Longest: " << sp9.longestSpan() << std::endl;
-    }
-    catch (const std::exception& e)
-    {
-        std::cerr << e.what() << std::endl;
-    }
+    std::cout << sp.longestSpan() << std::endl;
+    return 0;
 }

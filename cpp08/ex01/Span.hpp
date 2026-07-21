@@ -21,13 +21,13 @@ class Span{
 
         void addNumber(int n);
 
-        int longestSpan();
+        std::size_t longestSpan();
         int shortestSpan();
         
         template <typename T>
         void addRange(T begin, T end) {
             if (std::distance(begin, end) > (long)(N - v.size()))
-                throw std::runtime_error("Span size too small!\n");
+                throw std::runtime_error("Span size too small!");
             v.insert(v.end(), begin, end);
         }
 };
