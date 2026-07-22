@@ -94,8 +94,6 @@ PmergeMe::PmergeMe(char **av){
 void PmergeMe::sort(std::vector<int> &vec){
 
 	struct timeval start, end;
-	std::vector<int> dummy = cont1;
-    mergeSort(dummy);
     gettimeofday(&start, NULL);
 
     // vec = mergeSort(vec);

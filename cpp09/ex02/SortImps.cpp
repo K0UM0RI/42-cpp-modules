@@ -122,6 +122,37 @@ void mergeInsertion(std::vector<int> &v){
 	int prevJsNum = 1;
 	int x;
 	int y;
+
+	// std::vector<int> winner_pos(pending.size());
+	// for (int k = 0; k < (int)pending.size(); ++k)
+	// 	winner_pos[k] = k + 2;
+	// for (int i = 0; i < (int)jsNums.size(); ++i){
+	// 	x = jsNums[i] - 2;
+	// 	if (x >= (int)pending.size())
+	// 		x = pending.size() - 1;
+	// 	y = prevJsNum - 1;
+
+	// 	int elem;
+	// 	for (int j = x; j >= y; --j){
+	// 		elem = pending[j];
+	// 		std::vector<int>::iterator bigBegin;
+	// 		if (leftOut != -1 && j == (int)pending.size() - 1)
+	// 			bigBegin = v.end();
+	// 		else
+	// 			bigBegin = v.begin() + winner_pos[j]; 
+	// 		std::vector<int>::iterator pos = std::upper_bound(v.begin(), bigBegin, elem);
+	// 		int insert_idx = std::distance(v.begin(), pos);
+	// 		v.insert(pos, elem);
+	// 		for (int k = 0; k < (int)winner_pos.size(); ++k) {
+	// 			if (winner_pos[k] >= insert_idx) {
+	// 				winner_pos[k]++;
+	// 			}
+	// 		}
+	// 	}
+	// 	prevJsNum = jsNums[i];
+	// }
+
+	//----------------------------------
 	for (int i = 0; i < (int)jsNums.size(); ++i){
 		x = jsNums[i] - 2;
 		if (x >= (int)pending.size())
@@ -133,15 +164,16 @@ void mergeInsertion(std::vector<int> &v){
 			elem = pending[j];
 			v.insert(std::upper_bound(v.begin(), v.end(), elem), elem);
 		}
-
 		prevJsNum = jsNums[i];
 	}
+
+
+	//-----------------------------------------------
 
 	// for (int i = 0; i < (int)pending.size(); ++i){
 	// 	int elem = pending[i];
 	// 	v.insert(std::upper_bound(v.begin(), v.end(), elem), elem);
 	// }
-
 }
 
 void mergeInsertion(std::deque<int> &v){
@@ -209,23 +241,6 @@ void mergeInsertion(std::deque<int> &v){
 			elem = pending[j];
 			v.insert(std::upper_bound(v.begin(), v.end(), elem), elem);
 		}
-int prevJsNum = 1;
-	int x;
-	int y;
-	for (int i = 0; i < (int)jsNums.size(); ++i){
-		x = jsNums[i] - 2;
-		if (x >= (int)pending.size())
-			x = pending.size() - 1;
-		y = prevJsNum - 1;
-
-		int elem;
-		for (int j = x; j >= y; --j){
-			elem = pending[j];
-			v.insert(std::upper_bound(v.begin(), v.end(), elem), elem);
-		}
-
-		prevJsNum = jsNums[i];
-	}
 		prevJsNum = jsNums[i];
 	}
 }

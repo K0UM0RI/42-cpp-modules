@@ -21,7 +21,7 @@ void insertionSort(std::vector<int> &v);
 
 // define container type (VEC: for vector, LIST: for list, DEQ: for deque)
 #define USE_VEC1
-#define USE_VEC2
+#define USE_DEQ2
 
 #define PRINTLIMIT 4
 
