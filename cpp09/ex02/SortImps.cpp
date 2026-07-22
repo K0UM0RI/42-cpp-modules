@@ -70,13 +70,19 @@ void generateJSNums(std::vector<int> &js, int size){
 
 void mergeInsertion(std::vector<int> &v){
 
-	int leftOut = - 1;
+	int inputSize = v.size();
+
 	if(v.size() < 2)
 		return;
-	vecPair pairs;
-	std::vector<int> bbcs;
 
-	for(std::size_t i = 0; i + 1 < v.size(); i += 2) {
+	int leftOut = - 1;
+
+	vecPair pairs;
+	pairs.reserve(inputSize / 2);
+	std::vector<int> bbcs;
+	bbcs.reserve(inputSize / 2);
+
+	for(int i = 0; i + 1 < inputSize; i += 2) {
 		int first = v[i];
 		int second = v[i + 1];
 
@@ -87,13 +93,14 @@ void mergeInsertion(std::vector<int> &v){
 		bbcs.push_back(first);
 	}
 
-	if (v.size() % 2 != 0)
+	if (inputSize % 2 != 0)
 		leftOut = v.back();
 
 	mergeInsertion(bbcs);
 
 	v.clear();
 	std::vector<int> pending;
+	pending.reserve((inputSize / 2) + 1);
 
 	for(std::size_t i = 0; i < bbcs.size(); ++i){
 		vecPair::iterator j = pairs.begin();
@@ -103,7 +110,7 @@ void mergeInsertion(std::vector<int> &v){
 			v.push_back(j->second);
 		else
 			pending.push_back(j->second);
-		v.push_back(j->first);		
+		v.push_back(j->first);
 	}
 
 	if (leftOut != -1)
@@ -130,9 +137,165 @@ void mergeInsertion(std::vector<int> &v){
 		prevJsNum = jsNums[i];
 	}
 
+	// for (int i = 0; i < (int)pending.size(); ++i){
+	// 	int elem = pending[i];
+	// 	v.insert(std::upper_bound(v.begin(), v.end(), elem), elem);
+	// }
+
 }
 
 void mergeInsertion(std::deque<int> &v){
 
-	(void)v;
+	int inputSize = v.size();
+
+	if(v.size() < 2)
+		return;
+
+	int leftOut = - 1;
+
+	vecPair pairs;
+	pairs.reserve(inputSize / 2);
+	std::vector<int> bbcs;
+	bbcs.reserve(inputSize / 2);
+
+	for(int i = 0; i + 1 < inputSize; i += 2) {
+		int first = v[i];
+		int second = v[i + 1];
+
+		if (second > first)
+			std::swap(first, second);
+			
+		pairs.push_back(std::make_pair(first, second));
+		bbcs.push_back(first);
+	}
+
+	if (inputSize % 2 != 0)
+		leftOut = v.back();
+
+	mergeInsertion(bbcs);
+
+	v.clear();
+	std::vector<int> pending;
+	pending.reserve((inputSize / 2) + 1);
+
+	for(std::size_t i = 0; i < bbcs.size(); ++i){
+		vecPair::iterator j = pairs.begin();
+		while (j->first != bbcs[i])
+			++j;
+		if (i == 0)
+			v.push_back(j->second);
+		else
+			pending.push_back(j->second);
+		v.push_back(j->first);
+	}
+
+	if (leftOut != -1)
+		pending.push_back(leftOut);
+
+	std::vector<int > jsNums;
+	generateJSNums(jsNums, static_cast<int>(pending.size()));
+
+	int prevJsNum = 1;
+	int x;
+	int y;
+	for (int i = 0; i < (int)jsNums.size(); ++i){
+		x = jsNums[i] - 2;
+		if (x >= (int)pending.size())
+			x = pending.size() - 1;
+		y = prevJsNum - 1;
+
+		int elem;
+		for (int j = x; j >= y; --j){
+			elem = pending[j];
+			v.insert(std::upper_bound(v.begin(), v.end(), elem), elem);
+		}
+int prevJsNum = 1;
+	int x;
+	int y;
+	for (int i = 0; i < (int)jsNums.size(); ++i){
+		x = jsNums[i] - 2;
+		if (x >= (int)pending.size())
+			x = pending.size() - 1;
+		y = prevJsNum - 1;
+
+		int elem;
+		for (int j = x; j >= y; --j){
+			elem = pending[j];
+			v.insert(std::upper_bound(v.begin(), v.end(), elem), elem);
+		}
+
+		prevJsNum = jsNums[i];
+	}
+		prevJsNum = jsNums[i];
+	}
+}
+
+void mergeInsertion(std::list<int> &v){
+	int inputSize = v.size();
+
+	if(v.size() < 2)
+		return;
+
+	int leftOut = - 1;
+
+	vecPair pairs;
+	pairs.reserve(inputSize / 2);
+	std::vector<int> bbcs;
+	bbcs.reserve(inputSize / 2);
+
+	std::list<int>::iterator it = v.begin();
+	while (it != v.end()){
+		int first = *(it++);
+		int second = *(it++);
+
+		if (second > first)
+			std::swap(first, second);
+			
+		pairs.push_back(std::make_pair(first, second));
+		bbcs.push_back(first);
+	}
+
+	if (inputSize % 2 != 0)
+		leftOut = v.back();
+
+	mergeInsertion(bbcs);
+
+	v.clear();
+	std::vector<int> pending;
+	pending.reserve((inputSize / 2) + 1);
+
+	for(std::size_t i = 0; i < bbcs.size(); ++i){
+		vecPair::iterator j = pairs.begin();
+		while (j->first != bbcs[i])
+			++j;
+		if (i == 0)
+			v.push_back(j->second);
+		else
+			pending.push_back(j->second);
+		v.push_back(j->first);
+	}
+
+	if (leftOut != -1)
+		pending.push_back(leftOut);
+
+	std::vector<int > jsNums;
+	generateJSNums(jsNums, static_cast<int>(pending.size()));
+
+	int prevJsNum = 1;
+	int x;
+	int y;
+	for (int i = 0; i < (int)jsNums.size(); ++i){
+		x = jsNums[i] - 2;
+		if (x >= (int)pending.size())
+			x = pending.size() - 1;
+		y = prevJsNum - 1;
+
+		int elem;
+		for (int j = x; j >= y; --j){	
+			elem = pending[j];
+			v.insert(std::upper_bound(v.begin(), v.end(), elem), elem);
+		}
+
+		prevJsNum = jsNums[i];
+	}
 }

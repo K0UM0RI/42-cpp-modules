@@ -1,5 +1,25 @@
 #include "PmergeMe.hpp"
 
+
+template <typename Container>
+bool verifySorted(const Container& cont) {
+    if (cont.size() < 2)
+        return true;
+
+    typename Container::const_iterator it = cont.begin();
+    typename Container::const_iterator next = it;
+    ++next;
+
+    while (next != cont.end()) {
+        if (*next < *it) {
+            return false; 
+        }
+        ++it;
+        ++next;
+    }
+    return true;
+}
+
 static int notInt(char *av){
 	size_t i = 0;
 
@@ -63,6 +83,11 @@ PmergeMe::PmergeMe(char **av){
 	formTimemsg(2);
 	std::cout << timemsg;
 
+	if (verifySorted(cont1))
+		std::cout << "container 1 is sorted!\n";
+	if (verifySorted(cont2))
+		std::cout << "container 2 is sorted!\n";
+
 }
 
 
@@ -92,9 +117,10 @@ void PmergeMe::sort(std::deque<int> &deq){
 
     gettimeofday(&start, NULL);
 
-    (void)deq;
 
 	mergeInsertion(deq);
+
+
     gettimeofday(&end, NULL);
 
     long seconds = end.tv_sec - start.tv_sec;
@@ -106,7 +132,7 @@ void PmergeMe::sort(std::list<int> &li){
 	struct timeval start, end;
     gettimeofday(&start, NULL);
 
-    (void)li;      
+    mergeInsertion(li);      
 
     gettimeofday(&end, NULL);
 
