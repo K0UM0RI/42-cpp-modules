@@ -20,9 +20,9 @@ void insertionSort(std::vector<int> &v);
 
 // define container type (VEC: for vector, LIST: for list, DEQ: for deque)
 #define USE_VEC1
-#define USE_VEC2
+#define USE_DEQ2
 
-#define PRINTLIMIT 30
+#define PRINTLIMIT 4
 
 #ifdef USE_VEC1
     typedef std::vector<int> container1;
@@ -52,6 +52,7 @@ void insertionSort(std::vector<int> &v);
 
 
 void mergeInsertion(std::vector<int> &v);
+void mergeInsertion(std::deque<int> &v);
 
 class PmergeMe{
     private:

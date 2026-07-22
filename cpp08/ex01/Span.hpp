@@ -21,7 +21,7 @@ class Span{
 
         void addNumber(int n);
 
-        std::size_t longestSpan();
+        long longestSpan();
         int shortestSpan();
         
         template <typename T>

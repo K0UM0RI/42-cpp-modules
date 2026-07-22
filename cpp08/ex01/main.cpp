@@ -81,11 +81,11 @@ int main()
     }
 
     Span sp(4);
-    sp.addNumber(1);
-    sp.addNumber(2);
+    sp.addNumber(-3);
+    sp.addNumber(-2);
     sp.addNumber(INT_MAX);
     sp.addNumber(INT_MIN);
-    std::cout << ((std::size_t)INT_MAX - (std::size_t)INT_MIN) << std::endl;
+    std::cout << ((long)INT_MAX - (long)INT_MIN) << std::endl;
 
     std::cout << sp.longestSpan() << std::endl;
     return 0;

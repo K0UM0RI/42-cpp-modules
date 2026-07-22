@@ -93,8 +93,8 @@ void PmergeMe::sort(std::deque<int> &deq){
     gettimeofday(&start, NULL);
 
     (void)deq;
-            
 
+	mergeInsertion(deq);
     gettimeofday(&end, NULL);
 
     long seconds = end.tv_sec - start.tv_sec;

@@ -63,7 +63,7 @@ void generateJSNums(std::vector<int> &js, int size){
 	while (jacobNum < size){
 		jacobNum = (std::pow(2, i + 1) + std::pow(-1, i)) / 3;
 		js.push_back(jacobNum);
-		std::cout << js.back() << std::endl;
+		// std::cout << js.back() << std::endl;
 		++i;
 	}
 } 
@@ -92,7 +92,7 @@ void mergeInsertion(std::vector<int> &v){
 
 	mergeInsertion(bbcs);
 
-	std::vector<int> ret;
+	v.clear();
 	std::vector<int> pending;
 
 	for(std::size_t i = 0; i < bbcs.size(); ++i){
@@ -100,10 +100,10 @@ void mergeInsertion(std::vector<int> &v){
 		while (j->first != bbcs[i])
 			++j;
 		if (i == 0)
-			ret.push_back(j->second);
+			v.push_back(j->second);
 		else
 			pending.push_back(j->second);
-		ret.push_back(j->first);		
+		v.push_back(j->first);		
 	}
 
 	if (leftOut != -1)
@@ -112,13 +112,27 @@ void mergeInsertion(std::vector<int> &v){
 	std::vector<int > jsNums;
 	generateJSNums(jsNums, static_cast<int>(pending.size()));
 
-	// for (std::size_t i = 0; i < pairs.size(); ++i){
-	// 	std::cout << pairs[i][0] << std::endl;
-	// 	if (pairs[i].size() > 1)
-	// 		std::cout << pairs[i][1] << std::endl;
+	int prevJsNum = 1;
+	int x;
+	int y;
+	for (int i = 0; i < (int)jsNums.size(); ++i){
+		x = jsNums[i] - 2;
+		if (x >= (int)pending.size())
+			x = pending.size() - 1;
+		y = prevJsNum - 1;
 
-	// 	std::cout << "------\n";
+		int elem;
+		for (int j = x; j >= y; --j){
+			elem = pending[j];
+			v.insert(std::upper_bound(v.begin(), v.end(), elem), elem);
+		}
 
-	// }
+		prevJsNum = jsNums[i];
+	}
 
+}
+
+void mergeInsertion(std::deque<int> &v){
+
+	(void)v;
 }
