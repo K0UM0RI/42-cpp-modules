@@ -61,14 +61,10 @@ PmergeMe::PmergeMe(char **av){
         i++;
     }
 
-	// cont1.reserve(cont1.size());
-	// cont2.reserve(cont1.size());
-
-
 	std::cout << "before:";
 	print(cont1);
 
-	sort(cont1);
+	sort1(cont1);
 	
 
 	std::cout << "after:";
@@ -77,7 +73,7 @@ PmergeMe::PmergeMe(char **av){
 	formTimemsg(1);
 	std::cout << timemsg;
 
-	sort(cont2);
+	sort2(cont2);
 
 	formTimemsg(2);
 	std::cout << timemsg;
@@ -89,34 +85,11 @@ PmergeMe::PmergeMe(char **av){
 
 }
 
-
-void PmergeMe::sort(std::vector<int> &vec){
-
+void PmergeMe::sort1(container1 &c){
 	struct timeval start, end;
     gettimeofday(&start, NULL);
 
-    // vec = mergeSort(vec);
-	// insertionSort(vec);
-
-	mergeInsertion(vec.begin(), vec.end());
-
-
-    gettimeofday(&end, NULL);
-
-    long seconds = end.tv_sec - start.tv_sec;
-    long microseconds = end.tv_usec - start.tv_usec;
-    elapsed = seconds * 1000000.0 + microseconds;
-
-}
-
-void PmergeMe::sort(std::deque<int> &deq){
-	struct timeval start, end;
-
-    gettimeofday(&start, NULL);
-
-
-	mergeInsertion(deq.begin(), deq.end());
-
+	mergeInsertion1(c);
 
     gettimeofday(&end, NULL);
 
@@ -125,11 +98,11 @@ void PmergeMe::sort(std::deque<int> &deq){
     elapsed = seconds * 1000000.0 + microseconds;
 }
 
-void PmergeMe::sort(std::list<int> &li){
+void PmergeMe::sort2(container2 &c){
 	struct timeval start, end;
     gettimeofday(&start, NULL);
 
-    mergeInsertion(li.begin(), li.end());      
+	mergeInsertion2(c);
 
     gettimeofday(&end, NULL);
 
@@ -138,16 +111,268 @@ void PmergeMe::sort(std::list<int> &li){
     elapsed = seconds * 1000000.0 + microseconds;
 }
 
-void generateJSNums(std::vector<int> &js, int size){
-	int jacobNum = 0;
-	int i = 2;
-	while (jacobNum <= size){
-		jacobNum = (std::pow(2, i + 1) + std::pow(-1, i)) / 3;
-		js.push_back(jacobNum);
-		// std::cout << js.back() << std::endl;
-		++i;
-	}
-} 
+void PmergeMe::mergeInsertionPairs1(container1_pairs &input){
+    typedef std::pair<int, int> PairType;
 
+    std::size_t inputSize = input.size();
+    if (inputSize < 2)
+        return ;
+    container1_pairs_pairs nextPairs;
+    container1_pairs bbcs;
+    PairType leftOut;
+    int hasLeftOut = inputSize % 2 != 0;
 
+    if (hasLeftOut)
+        leftOut = input.back();
+    std::size_t end = inputSize - hasLeftOut;
 
+    for (std::size_t i = 0; i < end; i += 2) {
+        PairType first = input[i];
+        PairType second = input[i + 1];
+
+        if (second.first > first.first)
+            std::swap(first, second);
+
+        nextPairs.push_back(std::make_pair(first, second));
+        bbcs.push_back(first);
+    }
+
+    mergeInsertionPairs1(bbcs);
+
+	input.clear();
+    container1_pairs pending;
+
+    for (std::size_t i = 0; i < bbcs.size(); ++i) {
+        PairType winner = bbcs[i];
+        PairType loser;
+        for (std::size_t k = 0; k < nextPairs.size(); ++k) {
+            if (nextPairs[k].first.first == winner.first) {
+                loser = nextPairs[k].second;
+                break;
+            }
+        }
+
+        if (i == 0)
+            input.push_back(loser);
+        else
+            pending.push_back(loser);
+
+        input.push_back(winner);
+    }
+
+    if (hasLeftOut)
+        pending.push_back(leftOut);
+
+    container1 jsNums;
+    generateJSNums(jsNums, static_cast<int>(pending.size()));
+
+    ComparePairWinners<PairType> comp;
+    int prevJsNum = 1;
+    for (std::size_t i = 0; i < jsNums.size(); ++i) {
+        int x = jsNums[i] - 2;
+        if (x >= static_cast<int>(pending.size()))
+            x = static_cast<int>(pending.size()) - 1;
+
+        int y = prevJsNum - 1;
+
+        for (int j = x; j >= y; --j) {
+            PairType elem = pending[j];
+            input.insert(std::upper_bound(input.begin(), input.end(), elem, comp), elem);
+        }
+        prevJsNum = jsNums[i];
+    }
+}
+
+void PmergeMe::mergeInsertion1(container1 &input) {
+
+    std::size_t inputSize = input.size();
+    if (inputSize < 2)
+        return;
+
+    bool hasLeftOut = inputSize % 2 != 0;
+    int leftOut;
+    if (hasLeftOut) {
+        leftOut = input[inputSize - 1];
+    }
+
+    container1_pairs pairs;
+
+    for (std::size_t i = 0; i < inputSize - 1; i += 2) {
+
+        int first = input[i];
+        int second = input[i + 1];
+
+        if (second > first)
+            std::swap(first, second);
+            
+        pairs.push_back(std::make_pair(first, second));
+    }
+
+    mergeInsertionPairs1(pairs);
+
+    input.clear();
+    container1 pending;
+
+    for (std::size_t i = 0; i < pairs.size(); ++i) {
+        if (i == 0)
+            input.push_back(pairs[i].second);
+        else
+            pending.push_back(pairs[i].second);
+        input.push_back(pairs[i].first);
+    }
+
+    if (hasLeftOut)
+        pending.push_back(leftOut);
+
+    container1 jsNums;
+    generateJSNums(jsNums, static_cast<int>(pending.size()));
+
+    int prevJsNum = 1;
+    for (int i = 0; i < (int)jsNums.size(); ++i) {
+        int x = jsNums[i] - 2;
+        if (x >= (int)pending.size())
+            x = pending.size() - 1;
+            
+        int y = prevJsNum - 1;
+
+        for (int j = x; j >= y; --j) {
+            int elem = pending[j];
+            //end optimization
+            input.insert(std::upper_bound(input.begin(), input.end(), elem), elem);
+        }
+        prevJsNum = jsNums[i];
+    }
+}
+
+void PmergeMe::mergeInsertionPairs2(container2_pairs &input){
+    typedef std::pair<int, int> PairType;
+
+    std::size_t inputSize = input.size();
+    if (inputSize < 2)
+        return ;
+    container2_pairs_pairs nextPairs;
+    container2_pairs bbcs;
+    PairType leftOut;
+    int hasLeftOut = inputSize % 2 != 0;
+
+    if (hasLeftOut)
+        leftOut = input.back();
+    std::size_t end = inputSize - hasLeftOut;
+
+    for (std::size_t i = 0; i < end; i += 2) {
+        PairType first = input[i];
+        PairType second = input[i + 1];
+
+        if (second.first > first.first)
+            std::swap(first, second);
+
+        nextPairs.push_back(std::make_pair(first, second));
+        bbcs.push_back(first);
+    }
+
+    mergeInsertionPairs2(bbcs);
+
+	input.clear();
+    container2_pairs pending;
+
+    for (std::size_t i = 0; i < bbcs.size(); ++i) {
+        PairType winner = bbcs[i];
+        PairType loser;
+        for (std::size_t k = 0; k < nextPairs.size(); ++k) {
+            if (nextPairs[k].first.first == winner.first) {
+                loser = nextPairs[k].second;
+                break;
+            }
+        }
+
+        if (i == 0)
+            input.push_back(loser);
+        else
+            pending.push_back(loser);
+
+        input.push_back(winner);
+    }
+
+    if (hasLeftOut)
+        pending.push_back(leftOut);
+
+    container2 jsNums;
+    generateJSNums(jsNums, static_cast<int>(pending.size()));
+
+    ComparePairWinners<PairType> comp;
+    int prevJsNum = 1;
+    for (std::size_t i = 0; i < jsNums.size(); ++i) {
+        int x = jsNums[i] - 2;
+        if (x >= static_cast<int>(pending.size()))
+            x = static_cast<int>(pending.size()) - 1;
+
+        int y = prevJsNum - 1;
+
+        for (int j = x; j >= y; --j) {
+            PairType elem = pending[j];
+            input.insert(std::upper_bound(input.begin(), input.end(), elem, comp), elem);
+        }
+        prevJsNum = jsNums[i];
+    }
+}
+
+void PmergeMe::mergeInsertion2(container2 &input) {
+
+    std::size_t inputSize = input.size();
+    if (inputSize < 2)
+        return;
+
+    bool hasLeftOut = inputSize % 2 != 0;
+    int leftOut;
+    if (hasLeftOut) {
+        leftOut = input[inputSize - 1];
+    }
+
+    container2_pairs pairs;
+
+    for (std::size_t i = 0; i < inputSize - 1; i += 2) {
+
+        int first = input[i];
+        int second = input[i + 1];
+
+        if (second > first)
+            std::swap(first, second);
+            
+        pairs.push_back(std::make_pair(first, second));
+    }
+
+    mergeInsertionPairs2(pairs);
+
+    input.clear();
+    container2 pending;
+
+    for (std::size_t i = 0; i < pairs.size(); ++i) {
+        if (i == 0)
+            input.push_back(pairs[i].second);
+        else
+            pending.push_back(pairs[i].second);
+        input.push_back(pairs[i].first);
+    }
+
+    if (hasLeftOut)
+        pending.push_back(leftOut);
+
+    container2 jsNums;
+    generateJSNums(jsNums, static_cast<int>(pending.size()));
+
+    int prevJsNum = 1;
+    for (int i = 0; i < (int)jsNums.size(); ++i) {
+        int x = jsNums[i] - 2;
+        if (x >= (int)pending.size())
+            x = pending.size() - 1;
+            
+        int y = prevJsNum - 1;
+
+        for (int j = x; j >= y; --j) {
+            int elem = pending[j];
+            //end optimization
+            input.insert(std::upper_bound(input.begin(), input.end(), elem), elem);
+        }
+        prevJsNum = jsNums[i];
+    }
+}
