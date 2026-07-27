@@ -22,7 +22,6 @@ bool verifySorted(const Container& cont) {
 
 static int notInt(char *av){
 	size_t i = 0;
-
 	if (av[0] == '+' || av[0] == '-')
 		i++;
 	while (av[i])
@@ -99,7 +98,7 @@ void PmergeMe::sort(std::vector<int> &vec){
     // vec = mergeSort(vec);
 	// insertionSort(vec);
 
-	mergeInsertion(vec);
+	mergeInsertion(vec.begin(), vec.end());
 
 
     gettimeofday(&end, NULL);
@@ -116,7 +115,7 @@ void PmergeMe::sort(std::deque<int> &deq){
     gettimeofday(&start, NULL);
 
 
-	mergeInsertion(deq);
+	mergeInsertion(deq.begin(), deq.end());
 
 
     gettimeofday(&end, NULL);
@@ -130,7 +129,7 @@ void PmergeMe::sort(std::list<int> &li){
 	struct timeval start, end;
     gettimeofday(&start, NULL);
 
-    mergeInsertion(li);      
+    mergeInsertion(li.begin(), li.end());      
 
     gettimeofday(&end, NULL);
 
@@ -138,3 +137,17 @@ void PmergeMe::sort(std::list<int> &li){
     long microseconds = end.tv_usec - start.tv_usec;
     elapsed = seconds * 1000000.0 + microseconds;
 }
+
+void generateJSNums(std::vector<int> &js, int size){
+	int jacobNum = 0;
+	int i = 2;
+	while (jacobNum <= size){
+		jacobNum = (std::pow(2, i + 1) + std::pow(-1, i)) / 3;
+		js.push_back(jacobNum);
+		// std::cout << js.back() << std::endl;
+		++i;
+	}
+} 
+
+
+
