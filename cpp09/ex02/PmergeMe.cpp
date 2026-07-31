@@ -113,6 +113,9 @@ void PmergeMe::sort1(container1 &c){
 
     gettimeofday(&end, NULL);
 
+    if (verifySorted(c))
+        std::cout << "container 1 sorted\n";
+
     long seconds = end.tv_sec - start.tv_sec;
     long microseconds = end.tv_usec - start.tv_usec;
     elapsed = seconds * 1000000.0 + microseconds;
@@ -125,6 +128,9 @@ void PmergeMe::sort2(container2 &c){
 	mergeInsertion2(c);
 
     gettimeofday(&end, NULL);
+
+    if (verifySorted(c))
+        std::cout << "container 2 sorted\n";
 
     long seconds = end.tv_sec - start.tv_sec;
     long microseconds = end.tv_usec - start.tv_usec;
@@ -188,16 +194,22 @@ void PmergeMe::mergeInsertionPairs1(container1_pairs &input){
 
     ComparePairWinners<PairType> comp;
     int prevJsNum = 1;
+    std::size_t limitIdx;
+    container1_pairs::iterator limit;
     for (std::size_t i = 0; i < jsNums.size(); ++i) {
         int x = jsNums[i] - 2;
         if (x >= static_cast<int>(pending.size()))
             x = static_cast<int>(pending.size()) - 1;
 
         int y = prevJsNum - 1;
-
+        if (x < 0)
+            break;
+        limitIdx = x + y + 2;
         for (int j = x; j >= y; --j) {
             PairType elem = pending[j];
-            input.insert(std::upper_bound(input.begin(), input.end(), elem, comp), elem);
+            limit = input.begin() + limitIdx;
+            input.insert(std::upper_bound(input.begin(), limit, elem, comp), elem);
+            limitIdx++;
         }
         prevJsNum = jsNums[i];
     }
@@ -248,17 +260,23 @@ void PmergeMe::mergeInsertion1(container1 &input) {
     generateJSNums(jsNums, static_cast<int>(pending.size()));
 
     int prevJsNum = 1;
+    container1::iterator limit;
+    std::size_t limitIdx;
+    
     for (int i = 0; i < (int)jsNums.size(); ++i) {
         int x = jsNums[i] - 2;
         if (x >= (int)pending.size())
             x = pending.size() - 1;
             
         int y = prevJsNum - 1;
-
+        if (x < 0)
+            break;
+        limitIdx = x + y + 2;
         for (int j = x; j >= y; --j) {
             int elem = pending[j];
-            //end optimization
-            input.insert(std::upper_bound(input.begin(), input.end(), elem), elem);
+            limit = input.begin() + limitIdx;
+            input.insert(std::upper_bound(input.begin(), limit, elem), elem);
+            limitIdx++;
         }
         prevJsNum = jsNums[i];
     }
@@ -321,16 +339,22 @@ void PmergeMe::mergeInsertionPairs2(container2_pairs &input){
 
     ComparePairWinners<PairType> comp;
     int prevJsNum = 1;
+    std::size_t limitIdx;
+    container2_pairs::iterator limit;
     for (std::size_t i = 0; i < jsNums.size(); ++i) {
         int x = jsNums[i] - 2;
         if (x >= static_cast<int>(pending.size()))
             x = static_cast<int>(pending.size()) - 1;
 
         int y = prevJsNum - 1;
-
+        if (x < 0)
+            break;
+        limitIdx = x + y + 2;
         for (int j = x; j >= y; --j) {
             PairType elem = pending[j];
-            input.insert(std::upper_bound(input.begin(), input.end(), elem, comp), elem);
+            limit = input.begin() + limitIdx;
+            input.insert(std::upper_bound(input.begin(), limit, elem, comp), elem);
+            limitIdx++;
         }
         prevJsNum = jsNums[i];
     }
@@ -381,17 +405,23 @@ void PmergeMe::mergeInsertion2(container2 &input) {
     generateJSNums(jsNums, static_cast<int>(pending.size()));
 
     int prevJsNum = 1;
+    container2::iterator limit;
+    std::size_t limitIdx;
+    
     for (int i = 0; i < (int)jsNums.size(); ++i) {
         int x = jsNums[i] - 2;
         if (x >= (int)pending.size())
             x = pending.size() - 1;
             
         int y = prevJsNum - 1;
-
+        if (x < 0)
+            break;
+        limitIdx = x + y + 2;
         for (int j = x; j >= y; --j) {
             int elem = pending[j];
-            //end optimization
-            input.insert(std::upper_bound(input.begin(), input.end(), elem), elem);
+            limit = input.begin() + limitIdx;
+            input.insert(std::upper_bound(input.begin(), limit, elem), elem);
+            limitIdx++;
         }
         prevJsNum = jsNums[i];
     }
