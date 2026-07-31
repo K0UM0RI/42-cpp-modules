@@ -47,6 +47,9 @@ void PmergeMe::formTimemsg(int i){
 	i++;
 }
 
+PmergeMe::PmergeMe() : elapsed(0.0) {
+}
+
 PmergeMe::PmergeMe(char **av){
     int i = 1;
     double helper;
@@ -61,13 +64,13 @@ PmergeMe::PmergeMe(char **av){
         i++;
     }
 
-	std::cout << "before:";
+	std::cout << "Before:";
 	print(cont1);
 
 	sort1(cont1);
 	
 
-	std::cout << "after:";
+	std::cout << "After:";
 	print(cont1);
 
 	formTimemsg(1);
@@ -78,11 +81,28 @@ PmergeMe::PmergeMe(char **av){
 	formTimemsg(2);
 	std::cout << timemsg;
 
-	if (verifySorted(cont1))
-		std::cout << "container 1 is sorted!\n";
-	if (verifySorted(cont2))
-		std::cout << "container 2 is sorted!\n";
+	// if (verifySorted(cont1))
+	// 	std::cout << "container 1 is sorted!\n";
+	// if (verifySorted(cont2))
+	// 	std::cout << "container 2 is sorted!\n";
 
+}
+
+PmergeMe::PmergeMe(const PmergeMe &other) 
+    : cont1(other.cont1), cont2(other.cont2), timemsg(other.timemsg), elapsed(other.elapsed) {
+}
+
+PmergeMe &PmergeMe::operator=(const PmergeMe &other) {
+    if (this != &other) {
+        cont1 = other.cont1;
+        cont2 = other.cont2;
+        timemsg = other.timemsg;
+        elapsed = other.elapsed;
+    }
+    return *this;
+}
+
+PmergeMe::~PmergeMe() {
 }
 
 void PmergeMe::sort1(container1 &c){

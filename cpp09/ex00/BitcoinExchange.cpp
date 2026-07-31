@@ -18,7 +18,7 @@ static int notint(const std::string &literal){
 
     double d = std::strtod(literal.c_str(), NULL);
 
-    if (d > INT_MAX or d < INT_MIN)
+    if (d > INT_MAX || d < INT_MIN)
         return 1;
         
     return 0;
@@ -30,7 +30,7 @@ static void verifyDate(std::string &date){
         throw std::runtime_error("Error: bad input => ");
 
     if (date[date.length() - 1] != ' ')
-        throw std::runtime_error("Error: invalid format");
+        throw std::runtime_error("Error: bad input => " + date);
     else
         date.erase(date.length() - 1);
 
@@ -40,7 +40,10 @@ static void verifyDate(std::string &date){
     if (!std::getline(ss, yearStr, '-') || 
         !std::getline(ss, monthStr, '-') || 
         !std::getline(ss, dayStr))
-        throw std::runtime_error("Error: missing element");
+        throw std::runtime_error("Error: bad input => " + date);
+
+    if (yearStr.length() != 4 || monthStr.length() != 2 || dayStr.length() != 2)
+        throw std::runtime_error("Error: bad input => " + date);
 
     if (notint(yearStr) || notint(monthStr) || notint(dayStr))
         throw std::runtime_error("Error: bad input => " + date);
@@ -50,13 +53,13 @@ static void verifyDate(std::string &date){
     int day = std::atoi(dayStr.c_str());
 
     if (year < 2009)
-        throw std::runtime_error("Error: year out of range => " + date);
+        throw std::runtime_error("Error: bad input => " + date);
     if (month < 1 || month > 12)
         throw std::runtime_error("Error: bad input => " + date);
 
     int daysInMonth[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
-    if ((year % 4 == 0) || (year % 400 == 0)) {
+    if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
         daysInMonth[1] = 29;
     }
 
@@ -71,7 +74,7 @@ static void verifyValue(std::string &value) {
         throw std::runtime_error("Error: bad input");
 
     if (value[0] != ' ')
-        throw std::runtime_error("Error: invalid format");
+        throw std::runtime_error("Error: bad input => " + value);
     else
         value.erase(0, 1);
 
@@ -121,6 +124,8 @@ void BitcoinExchange::getRates(char *av){
         try{
             if (line.empty())
                 continue;
+            if (line.find('|') == std::string::npos)
+                throw std::runtime_error("Error: bad input => " + line);
             std::stringstream ss(line); 
             std::getline(ss, key, '|');
             std::getline(ss, value, '|');
@@ -136,13 +141,29 @@ void BitcoinExchange::getRates(char *av){
                 throw std::runtime_error("Error: date too old => " + key);
             std::cout << key << " => " << value << " = " << v << '\n';
         }catch(std::exception &e){
-            std::cerr << e.what() << '\n';
+            std::cout << e.what() << '\n';
         }
     }
+}
+
+BitcoinExchange::BitcoinExchange(){
 }
 
 BitcoinExchange::BitcoinExchange(char *av){
     fetchData();
 
     getRates(av);
+}
+
+BitcoinExchange::BitcoinExchange(const BitcoinExchange &other) : data(other.data) {
+}
+
+BitcoinExchange &BitcoinExchange::operator=(const BitcoinExchange &other) {
+    if (this != &other) {
+        data = other.data;
+    }
+    return *this;
+}
+
+BitcoinExchange::~BitcoinExchange() {
 }

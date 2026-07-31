@@ -1,5 +1,8 @@
 #include "RPN.hpp"
 
+RPN::RPN(){
+}
+
 RPN::RPN(char *av){
     std::stringstream ss(av);
 
@@ -8,55 +11,69 @@ RPN::RPN(char *av){
 
 }
 
+RPN::RPN(const RPN &other) : op(other.op), elem(other.elem) {
+}
+
+RPN &RPN::operator=(const RPN &other) {
+    if (this != &other) {
+        op = other.op;
+        elem = other.elem;
+    }
+    return *this;
+}
+
+RPN::~RPN() {
+}
+
 void RPN::calculateRes()
 {
-    std::stack<int>cur;
-    cur.push(static_cast<int>(op.top() - '0'));
-    op.pop();
-    if (cur.top() > 9 || cur.top() < 0 || op.empty())
-        throw std::runtime_error("bad input");
+    if (op.empty())
+        throw std::runtime_error("Error");
+
+    std::stack<int> cur;
+
     while (!op.empty()){
         char helper = op.top();
         op.pop();
-        if (isdigit(helper))
+        if (std::isdigit(helper)) {
             cur.push(static_cast<int>(helper - '0'));
-        else{
-            int res;
-            int tmp;
+        } else {
             if (cur.empty())
-                throw std::runtime_error("bad input");
-            tmp = cur.top();
+                throw std::runtime_error("Error");
+            int tmp = cur.top();
             cur.pop();
             if (cur.empty())
-                throw std::runtime_error("bad input");
+                throw std::runtime_error("Error");
+            int res;
             switch (helper) {
             case '+':
-            res = cur.top() + tmp; cur.pop(); cur.push(res); break;
+                res = cur.top() + tmp; cur.pop(); cur.push(res); break;
             case '-':
-            res = cur.top() - tmp; cur.pop(); cur.push(res); break;
+                res = cur.top() - tmp; cur.pop(); cur.push(res); break;
             case '*':
-            res = cur.top() *tmp; cur.pop(); cur.push(res); break;
-            case '/': if (tmp == 0) throw std::runtime_error("bad input");
-            res = cur.top() / tmp; cur.pop(); cur.push(res); break;
-            default: throw std::runtime_error("bad input");
+                res = cur.top() * tmp; cur.pop(); cur.push(res); break;
+            case '/': 
+                if (tmp == 0) throw std::runtime_error("Error");
+                res = cur.top() / tmp; cur.pop(); cur.push(res); break;
+            default: 
+                throw std::runtime_error("Error");
             }
         }
     }
     if (cur.size() != 1)
-        throw std::runtime_error("bad input");
+        throw std::runtime_error("Error");
     std::cout << cur.top() << '\n';
 }
 
 void RPN::insertReverse(std::stringstream &ss){
-    std::string line;
-    if (!std::getline(ss, line, ' '))
+    std::string token;
+    if (!(ss >> token))
         return ;
-    if (line.length() > 1)
-        throw std::runtime_error("bad input");
-    char helper = line[0];
+    if (token.length() > 1)
+        throw std::runtime_error("Error");
+    char helper = token[0];
     
     insertReverse(ss);
 
     op.push(helper);
-    
 }

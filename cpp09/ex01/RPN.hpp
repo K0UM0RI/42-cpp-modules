@@ -15,7 +15,11 @@ class RPN{
         void calculateRes();
         void insertReverse(std::stringstream &ss);
     public:
+        RPN();
         RPN(char *av);
+        RPN(const RPN &other);
+        RPN &operator=(const RPN &other);
+        ~RPN();
 };
 
 #endif

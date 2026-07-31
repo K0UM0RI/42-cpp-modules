@@ -61,7 +61,7 @@ class PmergeMe{
             for(typename T::const_iterator it = data.begin(); it != data.end(); ++it) {
                 if (it - data.begin() == PRINTLIMIT)
                 {
-                    std::cout << " " << "[...]";
+                    std::cout << " [...]";
                     break;
                 }
                 std::cout << ' ' << *it; 
@@ -82,7 +82,11 @@ class PmergeMe{
         void sort1(container1 &c);
         void sort2(container2 &c);
     public:
+        PmergeMe();
         PmergeMe(char **av);
+        PmergeMe(const PmergeMe &other);
+        PmergeMe &operator=(const PmergeMe &other);
+        ~PmergeMe();
 
 };
 
