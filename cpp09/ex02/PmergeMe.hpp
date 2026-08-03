@@ -14,9 +14,6 @@
 #include <algorithm>
 #include <cmath>
 
-std::vector<int> mergeSort(std::vector<int> vec);
-void insertionSort(std::vector<int> &v);
-
 // define container type (VEC: for vector, DEQ: for deque)
 #define USE_VEC1
 #define USE_DEQ2

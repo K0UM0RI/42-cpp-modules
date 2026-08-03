@@ -9,7 +9,7 @@ int main(int ac, char **av)
 
     }
     catch(std::exception &e){
-        std::cerr << e.what() << '\n';
+        std::cout << e.what() << '\n';
     }
 
     return 0;

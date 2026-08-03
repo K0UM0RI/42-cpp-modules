@@ -29,8 +29,8 @@ static int notInt(char *av){
 		if (!std::isdigit(av[i]))
 			return 1;
 		i++;
-		}
-		return 0;
+	}
+	return 0;
 }
 
 void PmergeMe::formTimemsg(int i){
@@ -81,11 +81,6 @@ PmergeMe::PmergeMe(char **av){
 	formTimemsg(2);
 	std::cout << timemsg;
 
-	// if (verifySorted(cont1))
-	// 	std::cout << "container 1 is sorted!\n";
-	// if (verifySorted(cont2))
-	// 	std::cout << "container 2 is sorted!\n";
-
 }
 
 PmergeMe::PmergeMe(const PmergeMe &other) 
@@ -113,8 +108,8 @@ void PmergeMe::sort1(container1 &c){
 
     gettimeofday(&end, NULL);
 
-    if (verifySorted(c))
-        std::cout << "container 1 sorted\n";
+    if (!verifySorted(c))
+        exit(1);
 
     long seconds = end.tv_sec - start.tv_sec;
     long microseconds = end.tv_usec - start.tv_usec;
@@ -129,8 +124,8 @@ void PmergeMe::sort2(container2 &c){
 
     gettimeofday(&end, NULL);
 
-    if (verifySorted(c))
-        std::cout << "container 2 sorted\n";
+    if (!verifySorted(c))
+        exit(1);
 
     long seconds = end.tv_sec - start.tv_sec;
     long microseconds = end.tv_usec - start.tv_usec;
