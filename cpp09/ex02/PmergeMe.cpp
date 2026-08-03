@@ -21,9 +21,8 @@ bool verifySorted(const Container& cont) {
 }
 
 static int notInt(char *av){
-	size_t i = 0;
-	if (av[0] == '+' || av[0] == '-')
-		i++;
+	std::size_t i = 0;
+
 	while (av[i])
 	{
 		if (!std::isdigit(av[i]))
