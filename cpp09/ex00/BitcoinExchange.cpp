@@ -47,9 +47,9 @@ static int notDigits(const std::string &literal) {
     return 0;
 }
 
-static void verifyDate(const std::string &date) {
+static void verifyDate(const std::string &date, std::string message) {
     if (date.empty())
-        throw std::runtime_error("Error: bad input => ");
+        throw std::runtime_error(message);
 
     std::stringstream ss(date);
     std::string yearStr, monthStr, dayStr;
@@ -57,23 +57,23 @@ static void verifyDate(const std::string &date) {
     if (!std::getline(ss, yearStr, '-') || 
         !std::getline(ss, monthStr, '-') || 
         !std::getline(ss, dayStr))
-        throw std::runtime_error("Error: bad input => " + date);
+        throw std::runtime_error(message);
 
     if (yearStr.length() != 4 || monthStr.length() != 2 || dayStr.length() != 2)
-        throw std::runtime_error("Error: bad input => " + date);
+        throw std::runtime_error(message);
 
     if (notDigits(yearStr) || notDigits(monthStr) || notDigits(dayStr))
-        throw std::runtime_error("Error: bad input => " + date);
+        throw std::runtime_error(message);
 
     int year = std::atoi(yearStr.c_str());
     int month = std::atoi(monthStr.c_str());
     int day = std::atoi(dayStr.c_str());
 
     if (year < 2009)
-        throw std::runtime_error("Error: bad input => " + date);
+        throw std::runtime_error(message);
     
     if (month < 1 || month > 12)
-        throw std::runtime_error("Error: bad input => " + date);
+        throw std::runtime_error(message);
 
     int daysInMonth[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
@@ -82,7 +82,7 @@ static void verifyDate(const std::string &date) {
     }
 
     if (day < 1 || day > daysInMonth[month - 1]) {
-        throw std::runtime_error("Error: bad input => " + date);
+        throw std::runtime_error(message);
     }
 }
 
@@ -131,7 +131,7 @@ void BitcoinExchange::getRates(char *av){
             key = line.substr(0, delim);
             value = line.substr(delim + 3);
 
-            verifyDate(key);
+            verifyDate(key, "Error: bad input => " + key);
             double v = verifyValue(value);
 
             std::map<std::string, double>::iterator iter = data.lower_bound(key);
@@ -168,7 +168,7 @@ void BitcoinExchange::fetchData(){
             throw std::runtime_error("Error: bad database format => " + line);
         key = line.substr(0, commaPos);
         value = line.substr(commaPos + 1); 
-        verifyDate(key);
+        verifyDate(key, "Error: bad database entry => " + key);
         verifyDbRate(value, "Error: bad database entry"); 
         data[key] = std::strtod(value.c_str(), NULL);
     }
