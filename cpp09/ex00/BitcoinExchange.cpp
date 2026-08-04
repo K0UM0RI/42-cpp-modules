@@ -88,19 +88,34 @@ static void verifyDate(const std::string &date, std::string message) {
 
 static double verifyValue(std::string &value) {
 
-
     if (value.empty())
         throw std::runtime_error("Error: bad input");
 
-    char* endptr;
-    double val = std::strtod(value.c_str(), &endptr);
+    bool isNegative = (value[0] == '-');
+    size_t start = isNegative ? 1 : 0;
+    bool hasDot = false;
+    bool hasDigit = false;
 
-    if (*endptr != '\0')
+    for (size_t i = start; i < value.length(); ++i) {
+        if (std::isdigit(value[i])) {
+            hasDigit = true;
+        } else if (value[i] == '.') {
+            if (hasDot)
+                throw std::runtime_error("Error: bad input => " + value);
+            hasDot = true;
+        } else {
+            throw std::runtime_error("Error: bad input => " + value);
+        }
+    }
+
+    if (!hasDigit)
         throw std::runtime_error("Error: bad input => " + value);
 
-    if (val < 0)
+    if (isNegative)
         throw std::runtime_error("Error: not a positive number.");
-    
+
+    double val = std::strtod(value.c_str(), NULL);
+
     if (val > 1000.0)
         throw std::runtime_error("Error: too large a number.");
     return val;
