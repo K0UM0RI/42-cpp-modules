@@ -29,11 +29,6 @@ static void verifyDate(std::string &date){
     if (date.empty())
         throw std::runtime_error("Error: bad input => ");
 
-    if (date[date.length() - 1] != ' ')
-        throw std::runtime_error("Error: bad input => " + date);
-    else
-        date.erase(date.length() - 1);
-
     std::stringstream ss(date);
     std::string yearStr, monthStr, dayStr;
 
@@ -73,11 +68,6 @@ static void verifyValue(std::string &value) {
     if (value.empty())
         throw std::runtime_error("Error: bad input");
 
-    if (value[0] != ' ')
-        throw std::runtime_error("Error: bad input => " + value);
-    else
-        value.erase(0, 1);
-
     char* endptr;
     double val = std::strtod(value.c_str(), &endptr);
 
@@ -91,6 +81,20 @@ static void verifyValue(std::string &value) {
         throw std::runtime_error("Error: too large a number.");
 }
 
+static void verifyDbRate(const std::string &value) {
+    if (value.empty())
+        throw std::runtime_error("Error: bad database entry");
+
+    char* endptr;
+    double val = std::strtod(value.c_str(), &endptr);
+
+    if (*endptr != '\0')
+        throw std::runtime_error("Error: bad database entry");
+
+    if (val < 0)
+        throw std::runtime_error("Error: bad database entry");
+}
+
 void BitcoinExchange::fetchData(){
     std::ifstream file(CSV);
     if (!file.is_open())
@@ -100,12 +104,17 @@ void BitcoinExchange::fetchData(){
     std::string key;
     std::string value;
 
-    std::getline(file, line);
+    if (!std::getline(file, line))
+        throw std::runtime_error("Error: could not open file.");
+    if (line != "date,exchange_rate")
+        throw std::runtime_error("Error: bad data header");
     
     while (std::getline(file, line)){
         std::stringstream ss(line); 
         std::getline(ss, key, ',');
         std::getline(ss, value, ',');
+        verifyDate(key);
+        verifyDbRate(value);
         data[key] = std::strtod(value.c_str(), NULL);
     }
 }
@@ -129,6 +138,19 @@ void BitcoinExchange::getRates(char *av){
             std::stringstream ss(line); 
             std::getline(ss, key, '|');
             std::getline(ss, value, '|');
+
+            if (key.empty() || key.empty())
+                throw std::runtime_error("Error: bad input");
+
+            if (key[key.length() - 1] != ' ')
+                throw std::runtime_error("Error: bad input => " + key);
+            else
+                key.erase(key.length() - 1);
+
+            if (value[0] != ' ')
+                throw std::runtime_error("Error: bad input => " + value);
+            else
+                value.erase(0, 1);
             verifyDate(key);
             verifyValue(value);
             std::map<std::string, double>::iterator iter = data.lower_bound(key);

@@ -23,6 +23,8 @@ bool verifySorted(const Container& cont) {
 static int notInt(char *av){
 	std::size_t i = 0;
 
+	if (!av || !av[0])
+		return 1;
 	while (av[i])
 	{
 		if (!std::isdigit(av[i]))
@@ -52,6 +54,9 @@ PmergeMe::PmergeMe() : elapsed(0.0) {
 PmergeMe::PmergeMe(char **av){
     int i = 1;
     double helper;
+
+    if (!av || !av[1])
+        throw std::runtime_error("Error");
 
     while (av[i]){
         helper = std::strtod(av[i], NULL);

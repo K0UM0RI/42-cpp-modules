@@ -2,8 +2,9 @@
 
 int main(int ac, char **av)
 {
-    (void)ac;
     try{
+        if (ac < 2)
+            throw std::runtime_error("Error");
         PmergeMe sort(av);
     }
     catch(std::exception &e){
