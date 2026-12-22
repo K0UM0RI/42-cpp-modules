@@ -1,0 +1,24 @@
+# Build artifacts
+*.o
+*.d
+*.a
+*.out
+obj/
+
+# Compiled exercise binaries
+cpp00/ex00/megaphone
+cpp00/ex01/phonebook
+cpp00/ex02/account
+cpp01/ex*/a.out
+cpp06/ex00/convert
+cpp06/ex01/Serialize
+cpp06/ex02/Identify
+cpp07/ex00/action
+cpp07/ex01/iter
+cpp07/ex02/array
+
+# Editor & OS files
+.vscode/
+.DS_Store
+*.swp
+*~
